@@ -1,4 +1,4 @@
-> **September 26 audit status:** This dated plan is retained as history. See [CURRENT_METHODS.md](CURRENT_METHODS.md) for implemented methods, post-data corrections, and unresolved validation gaps. Claims below about preregistration, formal upper bounds, multiplicity control, and completed Tier-2 work are not established by the current audit.
+> **September 26 audit status:** This dated plan is retained as history. See [CURRENT_METHODS.md](CURRENT_METHODS.md) for implemented methods, post-data corrections, and unresolved validation gaps. Claims below about preregistration, formal upper bounds, multiplicity control, and completed Tier-2 work are not established by the current audit. [SCOPE_CHANGES.md](SCOPE_CHANGES.md) (November 1, 2026) lists each planned component below with its status: implemented, changed, or dropped.
 
 # METHODS.md — Pre-registered analysis plan (v0.3c, 2026-08-18)
 

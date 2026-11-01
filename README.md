@@ -6,13 +6,15 @@ Research for the MIT Sloan Sports Analytics Conference 2027 Baseball track. This
 
 On 354,488 eligible called pitches and 10,545 challenges from 2,425 games covering the complete 2026 regular season (March 25 to September 27; 2,429 games played, four without ABS), observed challenges capture **82.2%** of an approximate model benchmark. A 200-replicate game-clustered refit bootstrap gives a **79.9%–84.9%** conditional interval. The benchmark produces 2.557 percentage points of cumulative reversal value per team-game, observed use 2.102, and the 48-threshold card 2.376. The card recovers 60.3% of the modeled gap in simulation. Reconstructed outcomes agree with recorded verdicts on 99.97% of challenged pitches. The tables in `results/2026-09-28/` are copied verbatim from the nightly workflow's rolling `data` release (run completed 2026-09-28 18:13 UTC on commit cf4ae86); the folder's manifest records the run's source and input hashes. The September 25 snapshot below is retained as the audited reference; every headline moved by less than 0.1 percentage points of value or 1.5 points of ratio.
 
+Verification for this snapshot, including the join integrity checks and the per-player reconciliation against Baseball Savant's ABS leaderboards (526/526 batters, 107/107 catchers and 109/109 pitchers matched by name; catcher and pitcher totals identical, batters within one challenge), is in [results/2026-09-28/verification_2026.md](results/2026-09-28/verification_2026.md). A calibration check of the fitted challenge-propensity model (in sample and 5-fold out of fold by game) was added on November 1, 2026: [results/2026-11-01/calibration_2026.md](results/2026-11-01/calibration_2026.md).
+
 ## September 26 audit revision
 
 On 350,588 eligible called pitches and 10,425 challenges from 2,398 games through September 25, observed challenges capture **82.3%** of an approximate model benchmark. A 200-replicate game-clustered refit bootstrap gives a **79.4%–84.8%** conditional interval. The benchmark produces 2.565 percentage points of cumulative reversal value per team-game, observed use 2.110, and the 48-threshold card 2.378. The card recovers 58.8% of the modeled gap in simulation.
 
 These values sum estimated nonnegative call-reversal gains along recorded game paths; they are not causal wins gained. The fitted signal scale may absorb attention and threshold heterogeneity and does not identify eyesight. The numerical policy iteration can cycle slightly; see the sensitivity record and current methods. These qualifications are part of the result.
 
-**Current reference:** [CURRENT_METHODS.md](CURRENT_METHODS.md). [METHODS.md](METHODS.md) is a historical plan, not proof that every proposed analysis or validation was completed. Umpire-response and framing-equilibrium studies remain proposed work.
+**Current reference:** [CURRENT_METHODS.md](CURRENT_METHODS.md). [METHODS.md](METHODS.md) is a historical plan, not proof that every proposed analysis or validation was completed. [SCOPE_CHANGES.md](SCOPE_CHANGES.md) (November 1, 2026) maps every planned component to its status: implemented, changed, or dropped, with the reason. Umpire-response and framing-equilibrium studies remain proposed work.
 
 The audit corrected round-ball corner geometry, aligned count classifications and outcome scoring, removed extra-inning state collisions, repaired a walk-off terminal transition, used simulated inventory in observed-policy evaluation, and removed time-holdout preprocessing leakage. The workflow now fails on incomplete required pulls, parsing errors, or failed analyses. Historical WP training data/model provenance and the planned independent 200-pitch manual check remain outstanding.
 
@@ -25,6 +27,7 @@ The audit corrected round-ball corner geometry, aligned count classifications an
 - `data/derived/wp_count_cube.npz`, `wp_cube.npz`: versioned historical WP cubes used by the analysis.
 - `results/2026-09-26/`: compact corrected result tables and audit metrics prepared locally; see their manifest.
 - `results/2026-09-28/`: full-season result tables copied from the rolling release; see `manifest.json` and `metrics.json`.
+- `results/2026-11-01/`: calibration of the challenge-propensity model; see `manifest.md`.
 - `tutorials/`: introductory examples; these are not independent validation of the full empirical study.
 - `.github/workflows/nightly.yml`: current-data rebuild and rolling-release workflow.
 

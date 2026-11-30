@@ -76,6 +76,8 @@ Cells where the realized overturn rate is at or above the two-held break-even: 2
 | Called ball fours, low stakes (fielding side) | 118 | 42.2 | 0.024 | 0.009 | 2.79 (2.29-3.45) |
 | Called ball fours, mid stakes (fielding side) | 80 | 83.2 | 0.016 | 0.017 | 0.96 (0.79-1.14) |
 | Called ball fours, high stakes (fielding side) | 595 | 1,038.2 | 0.123 | 0.214 | 0.57 (0.54-0.61) |
+| Called third strikes and ball fours together, low stakes | 371 | 124.9 | 0.076 | 0.026 | 2.97 (2.65-3.34) |
+| All other low-stakes calls | 2,554 | 1,427.7 | 0.527 | 0.294 | 1.79 (1.71-1.88) |
 | Batting side | 4,759 | 6,096.6 | 0.981 | 1.257 | 0.78 (0.76-0.80) |
 | Fielding side | 5,786 | 7,068.3 | 1.193 | 1.457 | 0.82 (0.80-0.84) |
 | All | 10,545 | 13,164.8 | 2.174 | 2.714 | 0.80 (0.79-0.81) |

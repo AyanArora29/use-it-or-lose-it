@@ -111,6 +111,9 @@ for lev, lab in (("low", "Low"), ("high", "High")):
     cuts += [(f"{lab} stakes, batting side", (t["lev"] == lev).values & bat), (f"{lab} stakes, fielding side", (t["lev"] == lev).values & ~bat)]
 cuts += [(f"Called third strikes, {lev} stakes (batters)", third_strike & (t["lev"] == lev).values) for lev in ("low", "mid", "high")]
 cuts += [(f"Called ball fours, {lev} stakes (fielding side)", ball_four & (t["lev"] == lev).values) for lev in ("low", "mid", "high")]
+low = (t["lev"] == "low").values
+cuts += [("Called third strikes and ball fours together, low stakes", (third_strike | ball_four) & low),
+         ("All other low-stakes calls", ~(third_strike | ball_four) & low)]
 cuts += [("Batting side", bat), ("Fielding side", ~bat), ("All", np.ones(len(t), dtype=bool))]
 games, inv = np.unique(t["game_id"].values, return_inverse=True)
 pick = np.random.default_rng(11).integers(0, len(games), size=(2000, len(games)))

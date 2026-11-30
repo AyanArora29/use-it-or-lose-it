@@ -1,0 +1,40 @@
+train 1,650 games / 241,110 opps; test 775 games / 113,378 opps; sigma_bat 3.061, sigma_fld 1.899; leverage cuts {'bat': (np.float64(0.0043), np.float64(0.011)), 'fld': (np.float64(0.0051), np.float64(0.0135))}
+oot_06.py:51: RuntimeWarning: Approximate policy iteration reached 60 iterations with continuation update 0.000534 > tolerance 1e-07
+  V_tr, C_tr = F.solve_fast(F.make_arrays(pd.concat(ops, ignore_index=True), hi_all), n_iter=60, diagnostics=diag)
+training DP: {'iterations': 60, 'last_update': 0.0005342871412601707, 'tolerance': 1e-07, 'converged': False}; V(2) tie first pitch 2.442 pp (full-season published 2.476)
+
+== Out of time: fit through Jul 31, scored on Aug-Sep: 1,550 team-games, 100 draws ==
+  observed  2.210 pp | used 2.308 | success 0.548
+  optimal   2.598 pp | used 2.734 | success 0.428
+  card      2.401 pp | used 2.509 | success 0.469
+  naive50   1.163 pp | used 1.373 | success 0.637
+  oracle    6.426 pp | used 4.968 | success 1.000
+  capture observed/optimal = 0.851; card recovers 49.2% of the gap; optimal/oracle = 0.404
+  95% game bootstrap: capture [0.804, 0.898]; card share of gap [23.7%, 64.1%]
+
+== Training window in sample (through Jul 31): 3,300 team-games, 50 draws ==
+  observed  2.052 pp | used 2.112 | success 0.534
+  optimal   2.510 pp | used 2.694 | success 0.423
+  card      2.332 pp | used 2.451 | success 0.465
+  naive50   1.161 pp | used 1.377 | success 0.632
+  oracle    6.322 pp | used 4.895 | success 1.000
+  capture observed/optimal = 0.817; card recovers 61.3% of the gap; optimal/oracle = 0.397
+  95% game bootstrap: capture [0.783, 0.856]; card share of gap [50.3%, 69.3%]
+
+Test window, value per team-game (pp) by inning band:
+          val_opt  val_obs  missed  share_of_missed
+inn_band                                           
+1-3         1.086    0.810   0.276            0.711
+4-6         0.821    0.716   0.105            0.272
+7-8         0.420    0.377   0.043            0.111
+9+          0.271    0.307  -0.037           -0.094
+
+Test window, by side (batting vs fielding):
+          val_opt  val_obs  missed  share_of_missed
+side                                               
+batter      1.187    0.925   0.262            0.677
+fielders    1.410    1.285   0.125            0.323
+
+Observed challenges by role on the test window: batter: n=1539, overturn 0.508, value 0.925 pp; catcher: n=1979, overturn 0.582, value 1.251 pp; pitcher: n=59, overturn 0.458, value 0.034 pp
+
+Runtime 76s

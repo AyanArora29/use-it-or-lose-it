@@ -1,0 +1,50 @@
+rows 355,555  games 2,425  umpires 91  mean wrong 0.0676
+truth col agrees with x_margin>0: 1.0
+
+[bat] prior P(call correctable | call) pooled = 0.1121; umpires with >=1500 calls: 85; between-umpire SD (true) = 0.0162, sampling SD = 0.0088, mean reliability = 0.77
+      shrunk rate quantiles 5/25/50/75/95: {0.05: 0.0909, 0.25: 0.1017, 0.5: 0.1094, 0.75: 0.1209, 0.95: 0.1359}
+      top 5:                    n     raw  shrunk
+            hp_umpire                           
+            Ron Kulpa       1146  0.1658  0.1524
+            Rob Drake       1515  0.1518  0.1438
+            Bruce Dreckman  1290  0.1465  0.1387
+            Chad Fairchild  1312  0.1441  0.1369
+            Adrian Johnson  1072  0.1446  0.1361
+      bottom 5:                     n     raw  shrunk
+            hp_umpire                            
+            Willie Traynor   1465  0.0771  0.0843
+            Edwin Moscoso    1316  0.0767  0.0847
+            Jansen Visconti  1257  0.0780  0.0859
+            John Libka       1402  0.0806  0.0873
+            Mark Ripperger   1456  0.0852  0.0907
+
+[fld] prior P(call correctable | call) pooled = 0.0463; umpires with >=1500 calls: 87; between-umpire SD (true) = 0.0049, sampling SD = 0.0041, mean reliability = 0.59
+      shrunk rate quantiles 5/25/50/75/95: {0.05: 0.0405, 0.25: 0.0435, 0.5: 0.0457, 0.75: 0.0494, 0.95: 0.0519}
+      top 5:                    n     raw  shrunk
+            hp_umpire                           
+            Sean Barber     3008  0.0578  0.0534
+            Willie Traynor  3303  0.0569  0.0531
+            Nic Lentz       3392  0.0560  0.0526
+            Roberto Ortiz   2735  0.0563  0.0523
+            Andy Fletcher   2472  0.0562  0.0520
+      bottom 5:                     n     raw  shrunk
+            hp_umpire                            
+            Mike Muchlinski  2997  0.0337  0.0385
+            Gabe Morales     2728  0.0334  0.0386
+            Dexter Kelley    2032  0.0325  0.0391
+            Doug Eddings     2875  0.0344  0.0391
+            Rob Drake        2930  0.0369  0.0405
+
+Posterior P(correctable | perceived m) with pooled prior vs per-umpire prior (umpires with >= 800 called strikes / 2000 called balls):
+  [bat] m=+0 in: pooled q=0.185; umpire q 5/50/95 pct = 0.142/0.178/0.227; range 0.131-0.255 (85 umpires)
+  [bat] m=+1 in: pooled q=0.241; umpire q 5/50/95 pct = 0.186/0.234/0.293; range 0.174-0.328 (85 umpires)
+  [bat] m=+2 in: pooled q=0.304; umpire q 5/50/95 pct = 0.239/0.297/0.366; range 0.224-0.407 (85 umpires)
+  [fld] m=+0 in: pooled q=0.203; umpire q 5/50/95 pct = 0.170/0.202/0.234; range 0.151-0.248 (81 umpires)
+  [fld] m=+1 in: pooled q=0.331; umpire q 5/50/95 pct = 0.280/0.333/0.377; range 0.261-0.404 (81 umpires)
+  [fld] m=+2 in: pooled q=0.480; umpire q 5/50/95 pct = 0.417/0.483/0.533; range 0.390-0.573 (81 umpires)
+
+Within-game: 2,368 umpire-games with >=40 calls early and late. corr(early, late) raw = 0.038; after removing umpire season means = 0.011 (slope 0.012); permutation 95% band = ±0.041
+Between-umpire: SD of umpire mean late-game miss rate = 0.0096 over 91 umpires (season mean 0.0673)
+
+Batter-side correctable rate by edge, across umpires (SD of umpire rates): bottom: mean 0.114 SD 0.026, side: mean 0.103 SD 0.024, top: mean 0.141 SD 0.033
+corr of umpire top-edge vs bottom-edge correctable rates: -0.433

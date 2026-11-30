@@ -1,0 +1,17 @@
+opps 354,488 games 2,425 umpires 91
+[bat] posterior at m=+1 in: pooled 0.240; umpire LOGO 5/50/95 pct [0.196 0.237 0.284]; umpire full [0.195 0.238 0.284]; by edge {'bottom': np.float64(0.241), 'side': np.float64(0.225), 'top': np.float64(0.281)}
+[fld] posterior at m=+1 in: pooled 0.331; umpire LOGO 5/50/95 pct [0.283 0.332 0.373]; umpire full [0.285 0.333 0.374]; by edge {'bottom': np.float64(0.351), 'side': np.float64(0.317), 'top': np.float64(0.345)}
+
+== Full season 2026: 4,850 team-games; K=300; draws=100 ==
+  observed realized : 2.102 pp
+  pooled          : 2.563 pp (used 2.717, succ 0.429)
+  umpire_logo     : 2.556 pp (used 2.711, succ 0.430)
+  umpire_full     : 2.562 pp (used 2.716, succ 0.431)
+  umpire_full_k30 : 2.558 pp (used 2.713, succ 0.431)
+  edge_pooled     : 2.569 pp (used 2.723, succ 0.431)
+  oracle          : 6.355 pp (used 4.919, succ 1.000)
+  lift umpire_logo      vs pooled: -0.0067 pp per team-game (95% paired game bootstrap -0.0141 to +0.0007); flips 0.54% of live decisions; mean |posterior shift| 0.0053; distance from indifference at flipped decisions 0.0390 points vs 0.6145 mean (0.6116 median) over all live decisions
+  lift umpire_full      vs pooled: -0.0010 pp per team-game (95% paired game bootstrap -0.0083 to +0.0063); flips 0.54% of live decisions; mean |posterior shift| 0.0053; distance from indifference at flipped decisions 0.0388 points vs 0.6145 mean (0.6116 median) over all live decisions
+  lift umpire_full_k30  vs pooled: -0.0048 pp per team-game (95% paired game bootstrap -0.0135 to +0.0037); flips 0.62% of live decisions; mean |posterior shift| 0.0061; distance from indifference at flipped decisions 0.0461 points vs 0.6145 mean (0.6116 median) over all live decisions
+  lift edge_pooled      vs pooled: +0.0058 pp per team-game (95% paired game bootstrap +0.0016 to +0.0100); flips 0.39% of live decisions; mean |posterior shift| 0.0037; distance from indifference at flipped decisions 0.0272 points vs 0.6145 mean (0.6116 median) over all live decisions
+Runtime 114s

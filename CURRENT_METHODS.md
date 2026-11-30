@@ -53,3 +53,10 @@ The completed scope is challenge allocation, descriptive propensity, model-based
 Python and Numba continuation/value arrays agree to below 6e-17 on a fixed 104-game sample (including every game reaching inning 13) when given identical streams and zero initialization. The old Python implementation used a foresight warm start while Numba started at zero; the audit aligns them.
 
 Agreement between implementations does not establish convergence. The primary full-sample iteration reaches a two-cycle: one additional update changes continuation values by at most 0.00013574 WP (0.013574 percentage points), above its nominal 1e-7 tolerance. With identical evaluation draws, adjacent phases yield 2.56645 versus 2.56839 points per team-game, a difference of 0.00194 points. Caps of 30, 40, 60, 120 and 240 iterations give the same even-phase value. The reported primary policy uses 60 iterations. The kernel now exposes diagnostics and warns when the tolerance is unmet. The audited abstract calls this an approximate benchmark; it does not claim a converged optimum.
+
+## Addenda, November 2026
+
+- Random intercepts. Letting each batter and each catcher carry an own threshold, with a team intercept, gives noise scales of 2.94 and 1.85 inches and a capture of 0.811 (pooled probit: 3.04, 1.88, 0.823). `results/2026-11-01/q9_random_effects.json`.
+- Noise scale by state. The batters' scale runs from 2.84 to 3.25 inches across inning and stakes groups; the fielding side's from 1.83 to 1.97. `results/2026-11-01/slope_heterogeneity.json`.
+- WP cube rebuild. A rebuild of both cubes from freshly downloaded Retrosheet files on November 29 does not reproduce the shipped cubes cell for cell (median difference 0.13 points for the primary cube) and leaves the headline unchanged (capture 0.8225 against 0.8222). `results/2026-11-29/wp_rebuild.md`.
+- Run-to-run noise. `tier1_results_2026.json` is identical across nightly runs once the season's data are complete; the rows of `tier1_robustness_2026.csv` change in the third decimal.

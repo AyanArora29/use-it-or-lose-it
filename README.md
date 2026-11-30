@@ -27,7 +27,9 @@ The audit corrected round-ball corner geometry, aligned count classifications an
 - `data/derived/wp_count_cube.npz`, `wp_cube.npz`: versioned historical WP cubes used by the analysis.
 - `results/2026-09-26/`: compact corrected result tables and audit metrics prepared locally; see their manifest.
 - `results/2026-09-28/`: full-season result tables copied from the rolling release; see `manifest.json` and `metrics.json`.
-- `results/2026-11-01/`: calibration of the challenge-propensity model; see `manifest.md`.
+- `results/2026-11-01/`: calibration, umpire null, runs vs wins, out-of-time headline, random intercepts, solver diagnostics, count-delta calibration, card-size curve, capture by month (Nov 2026); see `manifest.md`.
+- `results/2026-11-29/`: rebuild of the WP cubes from fresh Retrosheet files and the full analysis rerun on them; see `wp_rebuild.md`.
+- `REPRODUCE.md`: the script, inputs and result file behind each table and figure.
 - `tutorials/`: introductory examples; these are not independent validation of the full empirical study.
 - `.github/workflows/nightly.yml`: current-data rebuild and rolling-release workflow.
 

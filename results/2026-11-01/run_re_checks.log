@@ -1,0 +1,63 @@
+re_vs_wp_05_checks.py:29: RuntimeWarning: Approximate policy iteration reached 60 iterations with continuation update 0.00901 > tolerance 1e-07
+  d60 = {}; V60, C60 = solve_fast(A, n_iter=60, diagnostics=d60)
+re_vs_wp_05_checks.py:30: RuntimeWarning: Approximate policy iteration reached 61 iterations with continuation update 0.00901 > tolerance 1e-07
+  d61 = {}; V61, C61 = solve_fast(A, n_iter=61, diagnostics=d61)
+RE solve: 60 iters residual 0.009011; 61 iters residual 0.009011; V(2) tie first pitch: 0.2534 vs 0.2534; max|C60-C61| = 0.0090 runs
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.146 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.25 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.184 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.136 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.0949 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.0533 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.031 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.0181 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00919 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00461 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00668 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00443 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00221 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00666 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00444 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00222 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00326 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00383 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.0039 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00391 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00293 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00265 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:35: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00261 > tolerance 1e-07
+  dd = {}; Vn, Cn = solve_fast(A, C0=C, n_iter=1, diagnostics=dd)
+re_vs_wp_05_checks.py:37: RuntimeWarning: Approximate policy iteration reached 1 iterations with continuation update 0.00265 > tolerance 1e-07
+  Vd, Cd = solve_fast(A, C0=C, n_iter=1)   # one more to get V consistent with C
+damped iteration: final step 0.00222 runs after 120 half-steps (min 0.00111); V(2) = 0.2534; max|C_damped - C60| = 0.0090, vs C61 0.0067
+
+Full season (4,850 team-games, 60 draws):
+  wp      WP 2.563 pp | RE 0.2359 runs | used 2.717
+  re60    WP 2.483 pp | RE 0.2642 runs | used 3.029
+  re61    WP 2.483 pp | RE 0.2642 runs | used 3.029
+  redamp  WP 2.483 pp | RE 0.2642 runs | used 3.029
+  WP lost by RE policy: C60 +0.080, C61 +0.080, damped +0.080 pp
+
+Wharton window (games from Jul 16: 983 games): observed 0.462 runs per game (both teams); RE policy (damped C) 0.534; ratio 0.865; Wharton reports 0.452 vs 0.536 (0.843) on 983 post-break games; challenges per game: observed 4.59, RE policy 6.07 (Wharton 4.59 vs 6.14)

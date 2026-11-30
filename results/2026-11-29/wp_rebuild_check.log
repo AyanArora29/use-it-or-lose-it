@@ -1,0 +1,13 @@
+== primary cube (count-composed): shape (11, 2, 3, 8, 21, 5, 4); shipped sha256 a1a95c8b00b5fcb0, rebuilt sha256 7f8201fc2eb53a0c
+   cells compared 191,520; same NaN mask True; exactly equal 4.9%
+   absolute difference, win-probability points: median 0.127, mean 0.258, 95th percentile 0.895, 99th 1.692, max 11.08
+   share of cells within 0.1 / 0.25 / 0.5 / 1.0 points: 45% / 65% / 84% / 96%
+   largest difference at cell (10, 1, 0, 3, 8, 4, 0) (inning, half, outs, bases, score, balls, strikes): shipped 0.4595, rebuilt 0.3487
+   ball-minus-strike values on the grid: correlation 0.9949, mean absolute difference 0.133 points
+== direct count-level cube: shape (11, 2, 3, 8, 21, 4, 3); shipped sha256 59c426a59b66ef89, rebuilt sha256 cf573a7586e45149
+   cells compared 133,056; same NaN mask True; exactly equal 9.2%
+   absolute difference, win-probability points: median 0.163, mean 0.498, 95th percentile 2.085, 99th 4.043, max 17.83
+   share of cells within 0.1 / 0.25 / 0.5 / 1.0 points: 43% / 57% / 71% / 84%
+   largest difference at cell (10, 1, 0, 4, 9, 3, 2) (inning, half, outs, bases, score, balls, strikes): shipped 0.5110, rebuilt 0.6893
+   ball-minus-strike values on the grid: correlation 0.8909, mean absolute difference 0.349 points
+== reversal values g on the 2026 called pitches (355,555 rows): correlation 0.9955; absolute difference mean 0.090, median 0.048, 95th percentile 0.313 points; mean g shipped 1.333, rebuilt 1.342

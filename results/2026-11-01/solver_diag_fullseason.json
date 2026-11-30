@@ -1,0 +1,35 @@
+{
+ "iter60": {
+  "diag": {
+   "iterations": 60,
+   "last_update": 8.900074783021799e-05,
+   "tolerance": 1e-07,
+   "converged": false
+  }
+ },
+ "cycle": {
+  "residual_60_to_61": 8.900074783021799e-05,
+  "changed_cells_60_to_61": 2178,
+  "residual_61_to_62": 8.900074783021799e-05,
+  "two_step_return": 0.0,
+  "V2_first_pitch_tie_phase60": 2.471701729796755,
+  "V2_phase61": 2.4717224765470376,
+  "benchmark_phase60": 2.5533441761809503,
+  "benchmark_phase61": 2.5603568594004464
+ },
+ "iter40": {
+  "V2": 2.471701729796755,
+  "benchmark_D60": 2.5529192506287206,
+  "benchmark_D200": 2.5533441761809503,
+  "max_abs_C_diff_vs_60": 0.0
+ },
+ "damped": {
+  "steps": 120,
+  "last_step_change": 4.153368232076831e-05,
+  "undamped_residual_at_end": 4.746706550944968e-05,
+  "V2": 2.47168474106551,
+  "benchmark": 2.5577199221158478,
+  "max_abs_C_diff_vs_phase60": 4.746706550944968e-05,
+  "max_abs_C_diff_vs_phase61": 4.153368232076831e-05
+ }
+}

@@ -1,0 +1,16 @@
+[     1s] loaded 354,488 eligible opportunities
+[     3s] [bat] n=106,206 cells=48 participants=653 teams=30; pooled sigma 3.041; FE(>=5) sigma 2.898 (328 groups)
+[    11s] [bat] RE participant+team: sigma 2.940 in; participant: SD 0.97 in (653 levels); team: SD 0.06 in (30 levels); nll 12929.4; 15 outer iterations; converged True
+[    26s] [bat] 5-fold CV log-loss per opportunity: pooled 0.13135, FE(>=5) 0.12643, RE participant+team 0.12588
+[    34s] [fld] n=223,621 cells=48 participants=111 teams=30; pooled sigma 1.878; FE(>=5) sigma 1.840 (98 groups)
+[    52s] [fld] RE participant+team: sigma 1.850 in; participant: SD 0.37 in (111 levels); team: SD 0.04 in (30 levels); nll 13828.7; 15 outer iterations; converged True
+[    70s] [fld] RE catcher+pitcher+team: sigma 1.844 in; catcher: SD 0.36 in (111 levels); pitcher: SD 0.22 in (810 levels); team: SD 0.04 in (30 levels); nll 13697.8; 15 outer iterations; converged True
+[    84s] [fld] RE battery+team: sigma 1.847 in; battery: SD 0.35 in (2666 levels); team: SD 0.25 in (30 levels); nll 13597.7; 15 outer iterations; converged True
+[   129s] [fld] 5-fold CV log-loss per opportunity: pooled 0.06349, FE(>=5) 0.06254, RE participant+team 0.06248
+code/analysis/robustness_2026.py:55: RuntimeWarning: Approximate policy iteration reached 40 iterations with continuation update 8.82e-05 > tolerance 1e-07
+  V, C = F.solve_fast(A, n_iter=40, tol=1e-7)
+[   140s] capture row: sigma from cell + participant + team random intercepts (batter; catcher): obs 2.102 opt 2.593 capture 0.8107 oracle 6.355
+code/analysis/robustness_2026.py:55: RuntimeWarning: Approximate policy iteration reached 40 iterations with continuation update 8.82e-05 > tolerance 1e-07
+  V, C = F.solve_fast(A, n_iter=40, tol=1e-7)
+[   147s] capture row: sigma from cell + battery + team random intercepts (fielding side: pitcher-catcher pair): obs 2.102 opt 2.590 capture 0.8116 oracle 6.355
+[   147s] done

@@ -1,0 +1,434 @@
+{
+ "observed": 2.1022437557180873,
+ "benchmark": 2.571938300574327,
+ "cut_points_pp": [
+  0.4819631576538086,
+  1.258385181427002
+ ],
+ "draws": 60,
+ "cards": {
+  "1 cell": {
+   "value_pp": 1.6005806608822077,
+   "recovery": -1.0680624255268378
+  },
+  "4 cells": {
+   "value_pp": 1.7843990576490283,
+   "recovery": -0.6767051087773275
+  },
+  "8 cells": {
+   "value_pp": 2.140542920100208,
+   "recovery": 0.08154057738491079
+  },
+  "12 cells": {
+   "value_pp": 2.2878031661754705,
+   "recovery": 0.39506401019449294
+  },
+  "24 cells": {
+   "value_pp": 2.38085588715214,
+   "recovery": 0.5931772776269483
+  },
+  "24 cells, published": {
+   "value_pp": 2.38085588715214,
+   "recovery": 0.5931772776269483
+  },
+  "24 cells, confidence noise SD 0.05": {
+   "value_pp": 2.324021060793172,
+   "recovery": 0.472173474237314
+  },
+  "24 cells, confidence noise SD 0.10": {
+   "value_pp": 2.0774567083645166,
+   "recovery": -0.05277269584035163
+  },
+  "24 cells, confidence noise SD 0.20": {
+   "value_pp": 1.2975474541915408,
+   "recovery": -1.7132332285716483
+  }
+ },
+ "observable_rule_accuracy": 0.6797465640585859,
+ "observable_rule": [
+  {
+   "inn_band": "1-3",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.8076671891327064"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "mid",
+   "share": "0.655959237926451"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.9773566330297809"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "mid",
+   "share": "0.5085534095388253"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "mid",
+   "share": "0.5169288189816049"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.6271690154347618"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.794093851132686"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "mid",
+   "share": "0.5546075085324232"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.5193415637860083"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.9378624689312345"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "mid",
+   "share": "0.37514518002322883"
+  },
+  {
+   "inn_band": "1-3",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.7730573710965868"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.8495891389782065"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "mid",
+   "share": "0.626641651031895"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.9587866108786611"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "high",
+   "share": "0.6812767665952891"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.5045165607226497"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.4934863152862436"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.8081962642877056"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "mid",
+   "share": "0.4954850245864998"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.6494005881022393"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.9388343462677263"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.4382614422127099"
+  },
+  {
+   "inn_band": "4-6",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.7806572562858404"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.8183146614710181"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "high",
+   "share": "0.4587115145043602"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.9417515274949083"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "high",
+   "share": "0.7107688256977357"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.3860773986718571"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.6244960974354575"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.6350798959494611"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.3966548650958369"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.7989179440937781"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.9658155202528487"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.6974206349206349"
+  },
+  {
+   "inn_band": "7-8",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.8722810931399888"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.8782216494845361"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "0-1",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "high",
+   "share": "0.6706979087931468"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.960635359116022"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "0-1",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "high",
+   "share": "0.8490077653149266"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.436498150431566"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "2-3",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.5830206378986866"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "high",
+   "share": "0.6630434782608695"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "2-3",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "high",
+   "share": "0.375"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.891451068616423"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "4+",
+   "runners": "empty",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.991528842275111"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "PA-ending",
+   "modal": "low",
+   "share": "0.7898148148148149"
+  },
+  {
+   "inn_band": "9+",
+   "margin_b": "4+",
+   "runners": "on",
+   "cnt": "count-changing",
+   "modal": "low",
+   "share": "0.9303944315545244"
+  }
+ ]
+}

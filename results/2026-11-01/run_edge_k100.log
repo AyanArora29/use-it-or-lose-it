@@ -1,0 +1,17 @@
+ump_policy_03_edge.py:62: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  Fe = He.div(He.sum(1), axis=0)
+ump_policy_03_edge.py:62: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  Fe = He.div(He.sum(1), axis=0)
+opps 354,488 games 2,425 umpires 91 sigma {'bat': 3.041150397721466, 'fld': 1.8779032039995731}
+[bat] LOGO umpire priors: median umpire pitches 321; posterior at m=+1: pooled 0.240, umpire-edge 5/95 pct [0.181 0.323]; by edge pooled: bottom:0.241, side:0.225, top:0.281
+[fld] LOGO umpire priors: median umpire pitches 701; posterior at m=+1: pooled 0.331, umpire-edge 5/95 pct [0.26  0.418]; by edge pooled: bottom:0.351, side:0.317, top:0.345
+
+== Full season 2026, priors by edge and by umpire x edge (LOGO): 4,850 team-games; shrinkage K=100; draws=100 ==
+  observed realized : 2.102 pp  (used 2.174, succ rate 0.539)
+  pooled            : 2.563 pp  (used 2.717, succ rate 0.429, capture obs/pol 0.820)
+  edge              : 2.569 pp  (used 2.723, succ rate 0.431, capture obs/pol 0.818)
+  umpire_edge       : 2.556 pp  (used 2.718, succ rate 0.431, capture obs/pol 0.822)
+  lift edge - pooled = +0.006 pp per team-game (95% paired +0.002 to +0.010); = +0.2% of pooled
+  lift umpire_edge - edge = -0.013 pp per team-game (95% paired -0.021 to -0.004); = -0.5% of edge
+  lift umpire_edge - pooled = -0.007 pp per team-game (95% paired -0.016 to +0.002); = -0.3% of pooled
+Runtime 66s

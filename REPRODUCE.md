@@ -1,0 +1,56 @@
+# Reproducing the tables and figures
+
+Every number in the paper's tables and figures comes from a script in this repository run on public data. This page maps each exhibit to its script, its inputs and the file that holds the published values.
+
+Data: the nightly workflow (`.github/workflows/nightly.yml`) pulls Statcast and the MLB StatsAPI feeds, runs `code/analysis/build_all.py` and publishes its outputs to the rolling `data` release with `run_manifest.json` (input and source hashes). In the commands below, `<data>` is a folder holding the release files and `<repo>` is a clone of this repository. Frozen copies of the values used in the paper are under `results/`.
+
+## Headline (nightly build)
+
+| Exhibit | Script | Published values |
+|---|---|---|
+| Table 2, full-season column: observed, benchmark, card, more-likely-than-not, oracle, capture, card share of the gap, challenges per team-game | `code/analysis/tier1_dp_2026.py --draws 200 --reps 2` (run by `build_all.py`) | `tier1_results_2026.json`; frozen in `results/2026-09-28/` |
+| Capture interval and card-cell intervals | `code/analysis/bootstrap_2026.py --B 200 --draws 30` | `tier1_bootstrap_2026.md`; frozen in `results/2026-09-28/` |
+| Table 4, the card | `tier1_dp_2026.py` | `tier1_card_2026.csv`; frozen in `results/2026-09-28/` |
+| Figure 2, value of holding a challenge and challenges per team-game | `python code/analysis/paper_fig2_value_use.py <data>` | reads `tier1_mtv_2026.csv`, `tier1_decomposition_2026.csv` |
+| Rule counterfactuals (third challenge, no retention) | `code/analysis/counterfactuals_2026.py` | `tier1_counterfactuals_2026.csv` |
+| Verdict agreement, feed and leaderboard reconciliation (Appendix H) | `code/analysis/build_opps_2026.py` | `verification_2026.md` |
+
+The headline file is identical from night to night and across machines once the season's data are complete (checked on four machines; last on Nov 29, 2026, `results/2026-11-29/wp_rebuild.md`).
+
+## Tabulations of the opportunity table
+
+| Exhibit | Script | Published values |
+|---|---|---|
+| Table 1, roles; Table B1, verdict agreement by distance and edge; Table G1, observed challenges by card cell | `python code/analysis/paper_exhibits_2026.py <data>` | `results/2026-11-01/paper_exhibits_2026.md` |
+| Figure 1, posterior and prior of the margin | `python code/analysis/paper_fig1_posterior.py <data> out.png` | reads `perception_pm_2026.npz`, `opps_2026.parquet` |
+| Figure 3, value of policies and of sharper perception | `python code/analysis/paper_fig3_value_ladder.py <data>/tier1_results_2026.json results/2026-11-01/appendix_d_rows.csv out.png` | values of Table 2 and Table D1 |
+
+## November analyses (`python code/analysis/<script> <data> <repo>`; logs and outputs in `results/2026-11-01/`)
+
+| Exhibit | Script | Published values |
+|---|---|---|
+| Table 2, out-of-time column; decomposition by inning and side on the test window | `oot_06.py` | `run_oot.log`, `oot_card_train_2026.csv`, `RESULTS.md` |
+| Table 3 and Section 6.3, run expectancy against win probability; replication on the post-All-Star window | `re_vs_wp_04.py`, `re_vs_wp_05_checks.py` | `run_re_vs_wp.log`, `run_re_checks.log`, `RESULTS.md` |
+| Section 6.4, umpire priors | `ump_signal_01.py`, `ump_policy_02.py`, `ump_policy_03_edge.py`, `ump_policy_04_oracle.py` (first argument `<data>`; see each header for the optional ones) | `ump_signal_01.log`, `run_k300.log`, `run_edge_k100.log`, `run_ump04.log` |
+| Section 3, Brier scores and calibration of the win probability; Section 6.2, full-season decomposition; opening pair | `queue_q1_q4.py` | `queue_q1_q4_results.md` |
+| Section 4, random intercepts; Table D1, last two rows | `q9_random_effects.py`, `q9b_converge.py` | `q9_random_effects.json`, `q9b_converged.json`, `q9_capture_rows.csv`, `q9_run.log` |
+| Section 5, opponent inventory | `q10_opponent_tokens.py` | `q10_opponent_tokens.json` |
+| Section 4, noise scale by state | `slope_hetero_07.py` | `slope_heterogeneity.json` |
+| Section 6.2, capture by month | `by_month_09.py` | `capture_by_month.csv` |
+| Section 6.5, card size and confidence noise | `card_curve_08.py` | `card_curve.json` |
+| Appendix C, calibration tables | `calibration_2026.py` | `calibration_2026.md`, `calibration_2026.csv` |
+| Appendix C, count-delta calibration | `wp_delta_06.py` | `wp_delta_calibration.csv` |
+| Appendix F, solver diagnostics | `solver_diag_05.py` | `solver_diag_fullseason.json` |
+| Table D1, first fourteen rows | `code/analysis/robustness_2026.py` (run by `build_all.py`) | `results/2026-11-01/appendix_d_rows.csv` (the rows as tabled, from the nightly build of Nov 1) |
+
+Table D1 re-solves the program on one perception stream per row, and its rows change in the third decimal from one nightly run to the next (`results/2026-11-29/wp_rebuild.md` lists three runs). The tabled rows are frozen in `appendix_d_rows.csv`.
+
+## Win-probability cubes
+
+The cubes in `data/derived/` are read by every analysis. `code/engine/retro_fetch.sh`, `retro_parse.py`, `wp_count.py build` and `wp_model.py fit` rebuild them from Retrosheet event files; `code/analysis/wp_rebuild_check.py` compares a rebuild with the shipped cubes. The Nov 29, 2026 rebuild, its logs, the rebuilt cubes and the full analysis rerun on them are in `results/2026-11-29/`.
+
+## Checks
+
+`python code/engine/abs_zone.py`, `python -m pytest tests -q`, `python code/engine/test_dp.py`, `python code/engine/perception.py`.
+
+The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711.

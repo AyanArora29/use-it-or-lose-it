@@ -1,0 +1,41 @@
+RE sample: 2,068,722 pitches 2023-25; mean runs remaining 0.478
+RE(0-0, empty, 0 out) = 0.504 ; RE(3-2, loaded, 2 out) = 0.947
+opps 354,488; mean WP gain 1.337 pp, mean RE gain 0.1442 runs; corr(g_wp, g_re) = 0.668
+re_vs_wp_04.py:101: RuntimeWarning: Approximate policy iteration reached 60 iterations with continuation update 0.00901 > tolerance 1e-07
+  V_RE, C_RE = solve_fast(make_arrays(pd.concat(ops, ignore_index=True), pd.concat(his, ignore_index=True)), n_iter=60, diagnostics=diag)
+RE DP solved in 4s: {'iterations': 60, 'last_update': 0.009010995998334034, 'tolerance': 1e-07, 'converged': False}; value of two tokens at first pitch, tie: 0.2534 runs (WP DP: 2.476 pp)
+
+== 4,850 team-games, 100 paired draws ==
+  observed realized      : 2.102 WP pp | 0.2152 runs  per team-game
+  WP-objective policy    : 2.563 WP pp | 0.2357 runs | used 2.717, succ 0.429
+  RE-objective policy    : 2.484 WP pp | 0.2644 runs | used 3.025, succ 0.428
+  capture, WP units: observed/WP-policy = 0.820; RE units: observed/RE-policy = 0.814
+  WP value lost by using the RE policy : +0.079 pp per team-game (+3.1% of the WP benchmark; +17.1% of the observed gap)
+  RE value lost by using the WP policy : +0.0287 runs per team-game (+10.9% of the RE benchmark)
+  95% paired game bootstrap of WP lost: +0.064 to +0.094 pp
+
+  decision disagreement on opportunities with a challenge in hand: 1.80% of opportunities (WP challenges, RE passes: 0.75%; RE challenges, WP passes: 1.05%)
+
+  disagreement by inning band x score margin (% of in-hand opportunities):
+                 disagree_%  wp_only_%  re_only_%    n_opps
+inn_band margin                                            
+1-3      tie           1.27       1.08       0.19  58187.17
+         1 run         1.17       0.62       0.55  29315.11
+         2-3           1.37       0.33       1.04  23214.51
+         4+            2.05       0.20       1.84   7947.77
+4-6      tie           1.48       1.17       0.32  17325.07
+         1 run         1.47       0.70       0.78  25965.89
+         2-3           1.66       0.59       1.07  30735.08
+         4+            2.28       0.54       1.73  23289.72
+7-8      tie           1.86       1.39       0.47   5020.55
+         1 run         2.30       0.81       1.50   9488.45
+         2-3           2.57       0.69       1.88  15370.29
+         4+            3.49       0.66       2.82  15104.76
+9+       tie           2.87       1.96       0.92   2547.17
+         1 run         3.00       1.01       2.00   2368.75
+         2-3           3.76       0.64       3.11   3524.70
+         4+            5.16       0.45       4.72   3267.99
+
+  among disagreements: PA-ending share 0.32; high-WP-stakes share 0.38 (base rates 0.26, 0.34)
+
+Runtime 42s

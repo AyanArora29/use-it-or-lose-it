@@ -1,0 +1,10 @@
+base WP fit on 1,655,199 PA starts; test logloss 0.4690, Brier 0.1574 (24s)
+transition table: 5,095 rows over 456 count×base-out cells; PAs 913,349 (33s)
+cube saved data/derived/wp_count_cube.npz shape (11, 2, 3, 8, 21, 5, 4); nan cells 30240 (77s)
+WP(home) top 1st, none on, 0 out, tie, by count (pp):
+   ['53.56', '54.00', '54.62']
+   ['53.12', '53.68', '54.37']
+   ['52.32', '53.04', '53.88']
+   ['50.80', '51.67', '52.66']
+  walk (4,0): 48.75; K (0,3): 56.43; PA start 53.56
+  WP value of one away run in that state: 12.48 pp; implied run value of a 0-0 called strike: 0.035 runs (literature ≈ −0.04 for the batter); 0-0 ball: -0.035 runs

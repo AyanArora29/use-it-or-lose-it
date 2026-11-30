@@ -1,0 +1,23 @@
+opps 354,488 games 2,425 umpires 91 sigma {'bat': 3.041150397721466, 'fld': 1.8779032039995731}
+[bat] pooled posterior reproduces release table: max |diff| = 0.0000
+[bat] LOGO umpire priors: median umpire pitches 1301; posterior at m=+1: pooled 0.240, umpire 5/95 pct [0.196 0.284]
+[fld] pooled posterior reproduces release table: max |diff| = 0.0000
+[fld] LOGO umpire priors: median umpire pitches 2751; posterior at m=+1: pooled 0.331, umpire 5/95 pct [0.283 0.373]
+
+== Full season 2026 (leave-one-game-out umpire priors): 4,850 team-games; shrinkage K=300; draws=100 ==
+  observed realized : 2.102 pp  (used 2.174, succ rate 0.539)
+  pooled            : 2.563 pp  (used 2.717, succ rate 0.429, capture obs/pol 0.820)
+  umpire_logo       : 2.556 pp  (used 2.711, succ rate 0.430, capture obs/pol 0.822)
+  oracle            : 6.355 pp  (used 4.919, succ rate 1.000, capture obs/pol 0.331)
+  lift umpire_logo - pooled = -0.007 pp per team-game (95% paired game bootstrap -0.014 to +0.001); = -0.3% of the benchmark; closes -1.5% of the observed gap
+
+== Aug-Sep 2026 with priors fitted before Aug 1: 1,550 team-games; shrinkage K=300; draws=100 ==
+  observed realized : 2.210 pp  (used 2.308, succ rate 0.548)
+  pooled_pre        : 2.618 pp  (used 2.733, succ rate 0.433, capture obs/pol 0.844)
+  umpire_pre        : 2.595 pp  (used 2.721, succ rate 0.433, capture obs/pol 0.852)
+  oracle            : 6.426 pp  (used 4.968, succ rate 1.000, capture obs/pol 0.344)
+  lift umpire_pre - pooled_pre = -0.024 pp per team-game (95% -0.037 to -0.011); = -0.9% of benchmark
+
+Lift by umpire (pp per team-game): 10th pct -0.047, median -0.004, 90th pct +0.032; share of umpires with positive mean lift 0.40
+Runtime 63s
+exit 0

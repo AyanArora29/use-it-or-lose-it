@@ -1,0 +1,64 @@
+[    0s] pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1
+[   24s]    1,000 of 1,550 team-games
+[   31s] == Out of time: fit through July 31, scored on August-September: 775 games, 1,550 team-games, 113,378 pitches, 400 draws ==
+[   31s]    tercile cut points of the gain, points: [0.476, 1.255]
+[   31s]    card cells: 24
+[   31s]    scoreboard stakes: states: 48
+[   31s]    scoreboard stakes: share of scored pitches in the right tercile: 0.6756
+[   31s]    finer stakes: states: 288
+[   31s]    finer stakes: share in the right tercile: 0.7273
+[   31s]    state stakes: states: 34843
+[   31s]    state stakes: share in the right tercile: 0.9572
+[   31s]    scoreboard card (24 leaves, weighted): features the tree splits on: ['balls', 'bat_lead', 'inn10', 'on1', 'on2', 'on3', 'outs', 'strikes']
+[   31s]    scoreboard stakes: confusion (rows model tercile, columns rule; low, mid, high): [[26047, 7605, 2401], [6903, 24173, 7473], [2296, 10097, 26383]]
+[   31s]    median break-even with two held, by run margin 0, 1, 2, 3, 4, 5, 6+ (fitting sample): [0.341, 0.344, 0.366, 0.378, 0.409, 0.443, 0.666]
+[   31s]    observed 2.210 points (2.31 challenges per team-game); benchmark 2.592 (2.73, success 43%)
+[   31s]    benchmark                                            2.592  +0.382 vs observed [+0.255, +0.512]  recovers  100.0% [ 100%,  100%]  2.73 challenges, success 43%
+[   31s]    card, model stakes                                   2.405  +0.195 vs observed [+0.070, +0.317]  recovers   51.0% [  26%,   65%]  2.51 challenges, success 47%
+[   31s]    card, scoreboard stakes                              2.213  +0.003 vs observed [-0.125, +0.128]  recovers    0.7% [ -47%,   26%]  2.46 challenges, success 47%
+[   31s]    card, scoreboard stakes, five levels                 2.155  -0.056 vs observed [-0.189, +0.077]  recovers  -14.5% [ -72%,   15%]  2.50 challenges, success 45%
+[   31s]    card, finer stakes (288 states)                      2.270  +0.060 vs observed [-0.065, +0.185]  recovers   15.7% [ -25%,   37%]  2.47 challenges, success 47%
+[   31s]    card, state stakes                                   2.317  +0.107 vs observed [-0.023, +0.236]  recovers   28.0% [  -9%,   48%]  2.50 challenges, success 47%
+[   31s]    grid card, 48 scoreboard states                      2.293  +0.083 vs observed [-0.043, +0.212]  recovers   21.7% [ -16%,   43%]  2.54 challenges, success 48%
+[   31s]    grid card, 288 scoreboard states                     2.332  +0.122 vs observed [-0.005, +0.248]  recovers   32.0% [  -2%,   51%]  2.53 challenges, success 47%
+[   31s]    tree card, 12 leaves, weighted                       2.284  +0.074 vs observed [-0.046, +0.198]  recovers   19.3% [ -17%,   40%]  2.61 challenges, success 48%
+[   31s]    tree card, 24 leaves, weighted                       2.373  +0.163 vs observed [+0.043, +0.286]  recovers   42.7% [  16%,   58%]  2.68 challenges, success 46%
+[   31s]    tree card, 48 leaves, weighted                       2.429  +0.219 vs observed [+0.097, +0.344]  recovers   57.3% [  37%,   69%]  2.73 challenges, success 45%
+[   31s]    tree card, 24 leaves, unweighted                     2.334  +0.123 vs observed [+0.003, +0.246]  recovers   32.3% [   1%,   50%]  2.55 challenges, success 47%
+[   31s]    tree card, 24 leaves, weighted, five levels          2.331  +0.121 vs observed [-0.010, +0.254]  recovers   31.7% [  -4%,   50%]  2.82 challenges, success 42%
+[   31s]    card, model stakes, five levels                      2.323  +0.113 vs observed [-0.019, +0.243]  recovers   29.5% [  -7%,   50%]  2.55 challenges, success 45%
+[   31s]    card, model stakes, noise SD 0.05                    2.345  +0.134 vs observed [+0.010, +0.257]  recovers   35.2% [   3%,   53%]  2.57 challenges, success 45%
+[   31s]    tree card, 24 leaves, weighted, noise SD 0.05        2.320  +0.110 vs observed [-0.011, +0.234]  recovers   28.7% [  -4%,   46%]  2.74 challenges, success 44%
+[   31s]    card, model stakes, noise SD 0.10                    2.094  -0.116 vs observed [-0.247, +0.012]  recovers  -30.4% [ -92%,    2%]  2.66 challenges, success 40%
+[   31s]    tree card, 24 leaves, weighted, noise SD 0.10        2.085  -0.126 vs observed [-0.249, -0.001]  recovers  -32.8% [ -94%,   -0%]  2.83 challenges, success 39%
+[   31s]    card, model stakes, log-odds noise SD 0.25           2.365  +0.154 vs observed [+0.030, +0.277]  recovers   40.4% [  11%,   57%]  2.53 challenges, success 46%
+[   31s]    tree card, 24 leaves, weighted, log-odds noise SD 0.25 2.339  +0.129 vs observed [+0.007, +0.253]  recovers   33.8% [   3%,   50%]  2.70 challenges, success 46%
+[   31s]    card, model stakes, log-odds noise SD 0.50           2.255  +0.045 vs observed [-0.080, +0.169]  recovers   11.8% [ -29%,   34%]  2.59 challenges, success 44%
+[   31s]    tree card, 24 leaves, weighted, log-odds noise SD 0.50 2.241  +0.031 vs observed [-0.091, +0.154]  recovers    8.1% [ -34%,   31%]  2.75 challenges, success 44%
+[   31s]    scoreboard card written to scoreboard_card_oot.csv:
+ leaf                                                                             rule  pitches  share_of_pitches  median_gain_points  threshold_one_held  threshold_two_held
+   40                                inning 9+; 2 strikes; batting team tied or behind     3592            0.0149              2.6017              0.0911              0.0362
+   32                              inning 9+; 0-1 strikes; batting team tied or behind    12813            0.0531              1.1068              0.2164              0.0990
+   39                               inning 7-8; 2 strikes; batting team tied or behind     6746            0.0280              2.2477              0.2121              0.1050
+   12                                                   inning 1-6; 3 balls; 2 strikes     4369            0.0181              4.9738              0.1807              0.1080
+   14                               inning 1-6; runner on second; 0-2 balls; 2 strikes     4688            0.0194              3.5344              0.2462              0.1511
+   34                  inning 1-6; second empty; runner on third; 0-1 balls; 2 strikes      864            0.0036              3.3985              0.2506              0.1557
+   31                               inning 8; 0-1 strikes; batting team tied or behind    11884            0.0493              0.8774              0.3524              0.1951
+   24                                     inning 1-6; second empty; 2 balls; 2 strikes     7510            0.0311              2.4080              0.3194              0.2050
+   28                                                 inning 1-7; 3 balls; 0-1 strikes     7579            0.0314              1.8171              0.3606              0.2332
+   37 inning 5-7; runner on first; 0-1 balls; 0-1 strikes; batting team tied or behind     8815            0.0366              1.4404              0.3851              0.2377
+   42                                                 inning 5-7; 2 balls; 0-1 strikes     6839            0.0284              1.0876              0.4007              0.2569
+   26                                         inning 7+; 2 strikes; batting team ahead     6567            0.0272              0.4107              0.4125              0.2578
+   43            inning 1-6; 0-1 outs; second empty; third empty; 0-1 balls; 2 strikes    12877            0.0534              1.7550              0.4040              0.2702
+   30            inning 1-4; runner on first; runner on second; 0-1 balls; 0-1 strikes     5881            0.0244              1.5027              0.4602              0.3186
+   41                                                 inning 1-4; 2 balls; 0-1 strikes     8791            0.0365              1.4431              0.4629              0.3208
+   35     inning 6-7; first empty; 0-1 balls; 0-1 strikes; batting team tied or behind    14001            0.0581              0.6921              0.5136              0.3415
+   44              inning 1-6; 2 outs; second empty; third empty; 0-1 balls; 2 strikes     5040            0.0209              0.9594              0.5528              0.4025
+   46                  inning 1-5; first empty; runner on second; 0 balls; 0-1 strikes     4627            0.0192              0.8979              0.5809              0.4319
+   29                inning 1-4; runner on first; second empty; 0-1 balls; 0-1 strikes    15594            0.0647              1.0081              0.5802              0.4324
+   38          inning 5-7; runner on first; 0-1 balls; 0-1 strikes; batting team ahead     7568            0.0314              0.3849              0.5908              0.4329
+   22                                     inning 1-5; first empty; 1 ball; 0-1 strikes    19030            0.0789              0.8198              0.5856              0.4356
+   16                                       inning 8+; 0-1 strikes; batting team ahead    14507            0.0602              0.1057              0.6754              0.4822
+   45                      inning 1-5; first empty; second empty; 0 balls; 0-1 strikes    39940            0.1657              0.5409              0.6839              0.5393
+   36              inning 6-7; first empty; 0-1 balls; 0-1 strikes; batting team ahead    10988            0.0456              0.1822              0.7243              0.5778
+[   31s] done

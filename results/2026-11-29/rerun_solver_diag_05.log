@@ -1,0 +1,7 @@
+[    2s] arrays built: 354,488 opportunities, 4,850 team-games
+[    4s] 60-update solve: last update 8.9e-05; C61-C60 max 8.9e-05 in 2183 cells; C62-C60 max 0 (two-cycle if ~0); V(2) first pitch tie: 2.472 (phase 60) vs 2.472 (phase 61)
+[    4s] decisions (pitch x challenges held): 708,976; the rule challenges on 39,123 in phase 60; 23 flip between phases 60 and 61 (on 23 pitches), 0 between 60 and 62; flipped decisions sit 0.00006 points from indifference at the median and 0.00373 at most, against 0.561 for the median decision
+[   35s] benchmark with identical draws (D=200, seed 7): phase 60 2.5543 pp, phase 61 2.5575 pp, difference +0.0032
+[   55s] 40-update solve: V(2) 2.472; benchmark D=60 2.5659, D=200 2.5543; max |C40 - C60| 0
+[   72s] damped iteration (120 half-steps): last change 4.15e-05; undamped residual at the end 4.75e-05; V(2) 2.472; benchmark 2.5601 pp; max |C_damped - C60| 4.75e-05, vs C61 4.15e-05
+[   72s] done

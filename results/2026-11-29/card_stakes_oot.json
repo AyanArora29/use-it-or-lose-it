@@ -1,0 +1,391 @@
+{
+ "oot": {
+  "label": "Out of time: fit through July 31, scored on August-September",
+  "draws": 400,
+  "seed": 7,
+  "team_games": 1550,
+  "observed": 2.210221643751949,
+  "benchmark": 2.592397319347466,
+  "notes": {
+   "tercile cut points of the gain, points": [
+    0.476,
+    1.255
+   ],
+   "card cells": 24,
+   "scoreboard stakes: states": 48,
+   "scoreboard stakes: share of scored pitches in the right tercile": 0.6756425408809469,
+   "finer stakes: states": 288,
+   "finer stakes: share in the right tercile": 0.7273015929016211,
+   "state stakes: states": 34843,
+   "state stakes: share in the right tercile": 0.9571521811991744,
+   "scoreboard card (24 leaves, weighted): features the tree splits on": [
+    "balls",
+    "bat_lead",
+    "inn10",
+    "on1",
+    "on2",
+    "on3",
+    "outs",
+    "strikes"
+   ],
+   "scoreboard stakes: confusion (rows model tercile, columns rule; low, mid, high)": [
+    [
+     26047,
+     7605,
+     2401
+    ],
+    [
+     6903,
+     24173,
+     7473
+    ],
+    [
+     2296,
+     10097,
+     26383
+    ]
+   ],
+   "median break-even with two held, by run margin 0, 1, 2, 3, 4, 5, 6+ (fitting sample)": [
+    0.341,
+    0.344,
+    0.366,
+    0.378,
+    0.409,
+    0.443,
+    0.666
+   ]
+  },
+  "policies": {
+   "benchmark": {
+    "value": 2.592397319347466,
+    "minus_observed": 0.382175675595517,
+    "ci_minus_observed": [
+     0.2547899980554701,
+     0.5116807446842435
+    ],
+    "recovery": 1.0,
+    "ci_recovery": [
+     1.0,
+     1.0
+    ],
+    "challenges": 2.7332500000000004,
+    "success": 0.4274622849437778
+   },
+   "card, model stakes": {
+    "value": 2.405125464419592,
+    "minus_observed": 0.19490382066764322,
+    "ci_minus_observed": [
+     0.0696690809018098,
+     0.31726364347435104
+    ],
+    "recovery": 0.5099848920628937,
+    "ci_recovery": [
+     0.2580302143784176,
+     0.6517228961882001
+    ],
+    "challenges": 2.5110951612903225,
+    "success": 0.4695991146389668
+   },
+   "card, scoreboard stakes": {
+    "value": 2.2130410124586875,
+    "minus_observed": 0.002819368706738601,
+    "ci_minus_observed": [
+     -0.12540811493307638,
+     0.12764564395775657
+    ],
+    "recovery": 0.007377153719543715,
+    "ci_recovery": [
+     -0.47358706343818796,
+     0.259560935397417
+    ],
+    "challenges": 2.460535483870968,
+    "success": 0.46761129887803077
+   },
+   "card, scoreboard stakes, five levels": {
+    "value": 2.1546215455140243,
+    "minus_observed": -0.055600098237924556,
+    "ci_minus_observed": [
+     -0.18944013175432875,
+     0.07701701162198706
+    ],
+    "recovery": -0.1454830900770618,
+    "ci_recovery": [
+     -0.722566798985629,
+     0.15468743043773273
+    ],
+    "challenges": 2.502585483870968,
+    "success": 0.44786585228309045
+   },
+   "card, finer stakes (288 states)": {
+    "value": 2.2703002371221337,
+    "minus_observed": 0.06007859337018484,
+    "ci_minus_observed": [
+     -0.06525464537210621,
+     0.184674264413877
+    ],
+    "recovery": 0.15720151021272788,
+    "ci_recovery": [
+     -0.2483270470842623,
+     0.3737649422094008
+    ],
+    "challenges": 2.4706629032258065,
+    "success": 0.4683795846876671
+   },
+   "card, state stakes": {
+    "value": 2.317351227370989,
+    "minus_observed": 0.10712958361904024,
+    "ci_minus_observed": [
+     -0.0229016190134237,
+     0.23649114295595072
+    ],
+    "recovery": 0.2803150238489351,
+    "ci_recovery": [
+     -0.08568140937980565,
+     0.48229223884112316
+    ],
+    "challenges": 2.500764516129032,
+    "success": 0.4738363880980913
+   },
+   "grid card, 48 scoreboard states": {
+    "value": 2.293329222235316,
+    "minus_observed": 0.08310757848336703,
+    "ci_minus_observed": [
+     -0.0429617006825551,
+     0.21196323214067772
+    ],
+    "recovery": 0.21745910006927163,
+    "ci_recovery": [
+     -0.1616257919782945,
+     0.4265662689176332
+    ],
+    "challenges": 2.5397790322580645,
+    "success": 0.47997063498666065
+   },
+   "grid card, 288 scoreboard states": {
+    "value": 2.33241440122051,
+    "minus_observed": 0.12219275746856129,
+    "ci_minus_observed": [
+     -0.004528221970444479,
+     0.2481146216848785
+    ],
+    "recovery": 0.31972929014426954,
+    "ci_recovery": [
+     -0.01709499937729816,
+     0.5052407287970553
+    ],
+    "challenges": 2.5264370967741936,
+    "success": 0.472115838254944
+   },
+   "tree card, 12 leaves, weighted": {
+    "value": 2.284078328059584,
+    "minus_observed": 0.07385668430763515,
+    "ci_minus_observed": [
+     -0.04570049448418988,
+     0.19758458315923996
+    ],
+    "recovery": 0.19325323149504361,
+    "ci_recovery": [
+     -0.1702754825790818,
+     0.3954849011802031
+    ],
+    "challenges": 2.6133274193548384,
+    "success": 0.47650103717729775
+   },
+   "tree card, 24 leaves, weighted": {
+    "value": 2.3733568059764893,
+    "minus_observed": 0.1631351622245405,
+    "ci_minus_observed": [
+     0.0427854915612291,
+     0.2864876310288871
+    ],
+    "recovery": 0.42685909292981206,
+    "ci_recovery": [
+     0.16015912259361598,
+     0.5760766571484406
+    ],
+    "challenges": 2.683314516129032,
+    "success": 0.46273476171441796
+   },
+   "tree card, 48 leaves, weighted": {
+    "value": 2.4293793110964663,
+    "minus_observed": 0.21915766734451747,
+    "ci_minus_observed": [
+     0.09707413288314193,
+     0.3442613099456013
+    ],
+    "recovery": 0.5734474518898142,
+    "ci_recovery": [
+     0.3651008057201978,
+     0.6932365491023377
+    ],
+    "challenges": 2.7262645161290324,
+    "success": 0.4545295346817458
+   },
+   "tree card, 24 leaves, unweighted": {
+    "value": 2.333720852305486,
+    "minus_observed": 0.12349920855353735,
+    "ci_minus_observed": [
+     0.002629124915457737,
+     0.24600849206909942
+    ],
+    "recovery": 0.3231477470697144,
+    "ci_recovery": [
+     0.009508398607421963,
+     0.498371680551241
+    ],
+    "challenges": 2.5490887096774193,
+    "success": 0.4678597980935629
+   },
+   "tree card, 24 leaves, weighted, five levels": {
+    "value": 2.3313594465880163,
+    "minus_observed": 0.12113780283606745,
+    "ci_minus_observed": [
+     -0.010131862337982564,
+     0.25405007403241403
+    ],
+    "recovery": 0.3169688982620547,
+    "ci_recovery": [
+     -0.03659850592843398,
+     0.5045570003815923
+    ],
+    "challenges": 2.817208064516129,
+    "success": 0.4238135559742573
+   },
+   "card, model stakes, five levels": {
+    "value": 2.3228066840284494,
+    "minus_observed": 0.11258504027650051,
+    "ci_minus_observed": [
+     -0.019012061885795527,
+     0.2434315572202567
+    ],
+    "recovery": 0.29458975928038145,
+    "ci_recovery": [
+     -0.06730317715727878,
+     0.4989211348658701
+    ],
+    "challenges": 2.5511774193548384,
+    "success": 0.4524419464763266
+   },
+   "card, model stakes, noise SD 0.05": {
+    "value": 2.344651515820551,
+    "minus_observed": 0.13442987206860213,
+    "ci_minus_observed": [
+     0.009526999651713823,
+     0.25695940104370535
+    ],
+    "recovery": 0.35174889626120154,
+    "ci_recovery": [
+     0.03368908415697464,
+     0.5259283157019309
+    ],
+    "challenges": 2.5656225806451616,
+    "success": 0.4515674369423004
+   },
+   "tree card, 24 leaves, weighted, noise SD 0.05": {
+    "value": 2.3198327455652374,
+    "minus_observed": 0.10961110181328859,
+    "ci_minus_observed": [
+     -0.010722692073501378,
+     0.23363334919615653
+    ],
+    "recovery": 0.28680815868903603,
+    "ci_recovery": [
+     -0.04198273281320423,
+     0.46447822796580723
+    ],
+    "challenges": 2.7381967741935482,
+    "success": 0.44383930559433393
+   },
+   "card, model stakes, noise SD 0.10": {
+    "value": 2.0940822063145386,
+    "minus_observed": -0.11613943743741029,
+    "ci_minus_observed": [
+     -0.24679383987454184,
+     0.011837757556542717
+    ],
+    "recovery": -0.3038901867745468,
+    "ci_recovery": [
+     -0.9218458442808654,
+     0.024066624361706163
+    ],
+    "challenges": 2.663622580645161,
+    "success": 0.39787555875275366
+   },
+   "tree card, 24 leaves, weighted, noise SD 0.10": {
+    "value": 2.0846963279646427,
+    "minus_observed": -0.1255253157873062,
+    "ci_minus_observed": [
+     -0.2494373467632624,
+     -0.0009106712371888483
+    ],
+    "recovery": -0.32844925463063307,
+    "ci_recovery": [
+     -0.9443360002018625,
+     -0.001733625990622941
+    ],
+    "challenges": 2.82981935483871,
+    "success": 0.3871266147160881
+   },
+   "card, model stakes, log-odds noise SD 0.25": {
+    "value": 2.3645347294660475,
+    "minus_observed": 0.15431308571409863,
+    "ci_minus_observed": [
+     0.02983305179423338,
+     0.2766370636201573
+    ],
+    "recovery": 0.4037752676793037,
+    "ci_recovery": [
+     0.10758162157522946,
+     0.5671081775172914
+    ],
+    "challenges": 2.5310612903225804,
+    "success": 0.4625147681260825
+   },
+   "tree card, 24 leaves, weighted, log-odds noise SD 0.25": {
+    "value": 2.3394516753768797,
+    "minus_observed": 0.12923003162493085,
+    "ci_minus_observed": [
+     0.006774213694384814,
+     0.25257392121554395
+    ],
+    "recovery": 0.33814300563101235,
+    "ci_recovery": [
+     0.02562898395045224,
+     0.5046331560342261
+    ],
+    "challenges": 2.7006774193548386,
+    "success": 0.455692717478291
+   },
+   "card, model stakes, log-odds noise SD 0.50": {
+    "value": 2.255198300490458,
+    "minus_observed": 0.044976656738509035,
+    "ci_minus_observed": [
+     -0.0801155670456903,
+     0.16919488253384485
+    ],
+    "recovery": 0.11768581731012873,
+    "ci_recovery": [
+     -0.2909813747510468,
+     0.3415931960615605
+    ],
+    "challenges": 2.586314516129032,
+    "success": 0.4432106965011241
+   },
+   "tree card, 24 leaves, weighted, log-odds noise SD 0.50": {
+    "value": 2.2410385379564244,
+    "minus_observed": 0.03081689420447553,
+    "ci_minus_observed": [
+     -0.09135583092032201,
+     0.1539814596919617
+    ],
+    "recovery": 0.08063541499980544,
+    "ci_recovery": [
+     -0.3418411068989377,
+     0.30770591271205283
+    ],
+    "challenges": 2.7450951612903225,
+    "success": 0.4367925431811225
+   }
+  }
+ }
+}

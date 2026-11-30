@@ -11,7 +11,7 @@ Data: the nightly workflow (`.github/workflows/nightly.yml`) pulls Statcast and 
 | Table 2, full-season column: observed, benchmark, card, more-likely-than-not, oracle, capture, card share of the gap, challenges per team-game | `code/analysis/tier1_dp_2026.py --draws 200 --reps 2` (run by `build_all.py`) | `tier1_results_2026.json`; frozen in `results/2026-09-28/` |
 | Capture interval and card-cell intervals | `code/analysis/bootstrap_2026.py --B 200 --draws 30` | `tier1_bootstrap_2026.md`; frozen in `results/2026-09-28/` |
 | Table 4, the card | `tier1_dp_2026.py` | `tier1_card_2026.csv`; frozen in `results/2026-09-28/` |
-| Figure 2, value of holding a challenge and challenges per team-game | `python code/analysis/paper_fig2_value_use.py <data>` | reads `tier1_mtv_2026.csv`, `tier1_decomposition_2026.csv` |
+| Figure 2, value of holding a challenge and challenges per team-game | `FIG_HEIGHT=2.1 python code/analysis/paper_fig2_value_use.py <data>` | reads `tier1_mtv_2026.csv`, `tier1_decomposition_2026.csv` |
 | Rule counterfactuals (third challenge, no retention) | `code/analysis/counterfactuals_2026.py` | `tier1_counterfactuals_2026.csv` |
 | Verdict agreement, feed and leaderboard reconciliation (Appendix H) | `code/analysis/build_opps_2026.py` | `verification_2026.md` |
 
@@ -31,7 +31,7 @@ The headline file is identical from night to night and across machines once the 
 | Exhibit | Script | Published values |
 |---|---|---|
 | Table 2, out-of-time column; decomposition by inning and side on the test window | `oot_06.py` | `run_oot.log`, `oot_card_train_2026.csv`, `RESULTS.md` |
-| Table 3 and Section 6.3, run expectancy against win probability; replication on the post-All-Star window | `re_vs_wp_04.py`, `re_vs_wp_05_checks.py` | `run_re_vs_wp.log`, `run_re_checks.log`, `RESULTS.md` |
+| Table 3 and Section 6.3, run expectancy against win probability; replication on the post-All-Star window | `re_vs_wp_04.py`, `re_vs_wp_05_checks.py` | `run_re_vs_wp.log`, `run_re_checks.log`, `RESULTS.md`; the disagreement rates of Section 6.3 are in `results/2026-11-29/run_re_vs_wp_04_corrected.log` (the rates in the earlier logs divided by the wrong count; see the note in `RESULTS.md`) |
 | Section 6.4, umpire priors | `ump_signal_01.py`, `ump_policy_02.py`, `ump_policy_03_edge.py`, `ump_policy_04_oracle.py` (first argument `<data>`; see each header for the optional ones) | `ump_signal_01.log`, `run_k300.log`, `run_edge_k100.log`, `run_ump04.log` |
 | Section 3, Brier scores and calibration of the win probability; Section 6.2, full-season decomposition; opening pair | `queue_q1_q4.py` | `queue_q1_q4_results.md` |
 | Section 4, random intercepts; Table D1, last two rows | `q9_random_effects.py`, `q9b_converge.py` | `q9_random_effects.json`, `q9b_converged.json`, `q9_capture_rows.csv`, `q9_run.log` |
@@ -39,10 +39,11 @@ The headline file is identical from night to night and across machines once the 
 | Section 4, noise scale by state | `slope_hetero_07.py` | `slope_heterogeneity.json` |
 | Section 6.2, capture by month | `by_month_09.py` | `capture_by_month.csv` |
 | Section 6.5, card size and confidence noise | `card_curve_08.py` | `card_curve.json` |
+| Table 5, Section 6.5 and Appendix G, the card when the stakes are read off the scoreboard, cards cut on scoreboard states, and the confidence tests out of time | `card_stakes_12.py <data> <repo> 400 oot` and `... 200 full` (needs the outputs of `oot_06.py` in `<data>`) | `results/2026-11-29/card_stakes_oot.json`, `card_stakes_full.json`, `run_card_stakes_oot.log`, `run_card_stakes_full.log`; the scoreboard card's 24 leaves and 48 thresholds are in `scoreboard_card_oot.csv` (fit through July 31) and `scoreboard_card_full.csv` (full season) |
 | Section 6.5 and Appendix G, the card with coarse or noisy confidence (confidence levels, rounded thresholds, noise on the probability and log-odds scales) | `card_confidence_11.py` | `results/2026-11-29/card_confidence.json`, `results/2026-11-29/run_card_confidence.log` |
 | Appendix C, calibration tables | `calibration_2026.py` | `calibration_2026.md`, `calibration_2026.csv` |
 | Appendix C, count-delta calibration | `wp_delta_06.py` | `wp_delta_calibration.csv` |
-| Appendix F, solver diagnostics | `solver_diag_05.py` | `solver_diag_fullseason.json` |
+| Appendix F, solver diagnostics | `solver_diag_05.py` | `solver_diag_fullseason.json`; the count of decisions that flip between the two phases is from a rerun, `results/2026-11-29/rerun_solver_diag_05.log` and `solver_diag_rerun.json` (that rerun's perception stream differs from the Nov 1 run's, so its other figures differ in the third decimal) |
 | Table D1, first fourteen rows | `code/analysis/robustness_2026.py` (run by `build_all.py`) | `results/2026-11-01/appendix_d_rows.csv` (the rows as tabled, from the nightly build of Nov 1) |
 
 Table D1 re-solves the program on one perception stream per row, and its rows change in the third decimal from one nightly run to the next (`results/2026-11-29/wp_rebuild.md` lists three runs). The tabled rows are frozen in `appendix_d_rows.csv`.

@@ -6,6 +6,7 @@ statcast_2026.parquet for half-inning score paths; dp_fast.make_arrays / solve_f
 Reports: residual (max |C_61 - C_60|), number of changed cells, V(2) at the first pitch of a tied game for both phases, the
 benchmark value under each phase with identical draws (D = 200, seed 7, the headline's setting), the damped iteration
 (C <- (C + T C)/2) residual and value, and the 40-update solve used by the robustness rows.
+Since 2026-11-29 it also counts the decisions that flip between the two phases of the cycle and how close to indifference they sit.
 Usage: python solver_diag_05.py <data_dir> <repo_dir>
 """
 import os, sys, time, json, warnings, numpy as np, pandas as pd
@@ -45,6 +46,18 @@ res["cycle"] = dict(residual_60_to_61=float(d61.max()), changed_cells_60_to_61=i
                     two_step_return=float(cyc.max()), V2_first_pitch_tie_phase60=float(V60[1, DMAX, 2] * 100), V2_phase61=float(V61[1, DMAX, 2] * 100))
 log(f"60-update solve: last update {diag['last_update']:.3g}; C61-C60 max {d61.max():.3g} in {int((d61>1e-9).sum())} cells; C62-C60 max {cyc.max():.3g} (two-cycle if ~0); "
     f"V(2) first pitch tie: {V60[1,DMAX,2]*100:.3f} (phase 60) vs {V61[1,DMAX,2]*100:.3f} (phase 61)")
+# which decisions flip between the two phases (added 2026-11-29): the solver's rule at every pitch, for one and for two challenges
+# held, under the continuation values of phase 60 and of phase 61, and how far from indifference the flipped decisions sit
+g_, p_, o_, d_, h_ = A["g"], A["p"], A["outs"], A["d_pitch"], A["h"]
+rule = lambda C: np.stack([p_ * (g_ + C[h_, d_, o_, t]) + (1 - p_) * C[h_, d_, o_, t - 1] > C[h_, d_, o_, t] for t in (1, 2)])
+edge = np.stack([np.abs(p_ * g_ - (1 - p_) * (C60[h_, d_, o_, t] - C60[h_, d_, o_, t - 1])) for t in (1, 2)]) * 100
+r60, r61, r62 = rule(C60), rule(C61), rule(C62); flip = r60 != r61
+res["cycle"].update(decisions=int(flip.size), challenges_phase60=int(r60.sum()), flips_60_to_61=int(flip.sum()), flips_60_to_62=int((r60 != r62).sum()),
+                    pitches_with_a_flip=int(flip.any(0).sum()), flip_distance_from_indifference_points_median=float(np.median(edge[flip])),
+                    flip_distance_from_indifference_points_max=float(edge[flip].max()), all_decisions_distance_from_indifference_points_median=float(np.median(edge)))
+log(f"decisions (pitch x challenges held): {flip.size:,}; the rule challenges on {int(r60.sum()):,} in phase 60; {int(flip.sum())} flip between phases 60 and 61 "
+    f"(on {int(flip.any(0).sum())} pitches), {int((r60 != r62).sum())} between 60 and 62; flipped decisions sit {np.median(edge[flip]):.5f} points from indifference at the median "
+    f"and {edge[flip].max():.5f} at most, against {np.median(edge):.3f} for the median decision")
 v60 = value(C60); v61 = value(C61); res["cycle"].update(benchmark_phase60=v60, benchmark_phase61=v61)
 log(f"benchmark with identical draws (D=200, seed 7): phase 60 {v60:.4f} pp, phase 61 {v61:.4f} pp, difference {v61-v60:+.4f}")
 # 40-update solve (robustness rows) with D=60 and D=200

@@ -1,0 +1,43 @@
+{
+ "iter60": {
+  "diag": {
+   "iterations": 60,
+   "last_update": 8.899829742604849e-05,
+   "tolerance": 1e-07,
+   "converged": false
+  }
+ },
+ "cycle": {
+  "residual_60_to_61": 8.899829742604849e-05,
+  "changed_cells_60_to_61": 2183,
+  "residual_61_to_62": 8.899829742604849e-05,
+  "two_step_return": 0.0,
+  "V2_first_pitch_tie_phase60": 2.4717515632595437,
+  "V2_phase61": 2.4717397766852702,
+  "decisions": 708976,
+  "challenges_phase60": 39123,
+  "flips_60_to_61": 23,
+  "flips_60_to_62": 0,
+  "pitches_with_a_flip": 23,
+  "flip_distance_from_indifference_points_median": 6.456349062888573e-05,
+  "flip_distance_from_indifference_points_max": 0.003732542137669867,
+  "all_decisions_distance_from_indifference_points_median": 0.5610140328359827,
+  "benchmark_phase60": 2.5542754741679894,
+  "benchmark_phase61": 2.55747389271683
+ },
+ "iter40": {
+  "V2": 2.4717515632595437,
+  "benchmark_D60": 2.5658544709470616,
+  "benchmark_D200": 2.5542754741679894,
+  "max_abs_C_diff_vs_60": 0.0
+ },
+ "damped": {
+  "steps": 120,
+  "last_step_change": 4.153253879882277e-05,
+  "undamped_residual_at_end": 4.7465758627225716e-05,
+  "V2": 2.4717343745157168,
+  "benchmark": 2.5601086660278694,
+  "max_abs_C_diff_vs_phase60": 4.7465758627225716e-05,
+  "max_abs_C_diff_vs_phase61": 4.153253879882277e-05
+ }
+}

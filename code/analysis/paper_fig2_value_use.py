@@ -14,6 +14,7 @@ matplotlib.use('Agg'); import matplotlib.pyplot as plt
 
 BLUE, ORANGE, GRAY = '#2a78d6', '#eb6834', '#7f8790'   # blue = model values (1st challenge; benchmark), orange = 2nd challenge, gray = observed
 INK, INK2, GRID = '#1f2937', '#4b5563', '#e5e7eb'
+BAR_LABEL = 6.6   # success-rate labels inside the bar caps; 7.6 through Nov 29 ran a little wider than the bars and the labels of a pair nearly touched
 
 
 def load(out):
@@ -57,8 +58,8 @@ def figure1(out, path=None):
     b.bar(xi - off, obs_used, w, color=GRAY, label='Observed', zorder=3)
     b.bar(xi + off, opt_used, w, color=BLUE, label='Benchmark', zorder=3)
     for i in range(len(bands)):
-        b.text(xi[i] - off, obs_used[i] - 0.035, f'{obs_rate[i]*100:.0f}%', ha='center', va='top', fontsize=7.6, color=INK, zorder=4)
-        b.text(xi[i] + off, opt_used[i] - 0.035, f'{opt_rate[i]*100:.0f}%', ha='center', va='top', fontsize=7.6, color=INK, zorder=4)
+        b.text(xi[i] - off, obs_used[i] - 0.035, f'{obs_rate[i]*100:.0f}%', ha='center', va='top', fontsize=BAR_LABEL, color=INK, zorder=4)
+        b.text(xi[i] + off, opt_used[i] - 0.035, f'{opt_rate[i]*100:.0f}%', ha='center', va='top', fontsize=BAR_LABEL, color=INK, zorder=4)
     b.set_xticks(xi); b.set_xticklabels(bands); b.set_xlabel('Inning'); b.set_ylabel('Challenges per team-game')
     b.set_ylim(0, 1.1); b.set_yticks([0, 0.25, 0.5, 0.75, 1.0]); b.set_xlim(-0.6, len(bands) - 0.4)
     b.legend(loc='lower left', bbox_to_anchor=(-0.02, 1.0), ncol=2, frameon=False, handlelength=1.4, handleheight=1.0,

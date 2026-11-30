@@ -7,6 +7,11 @@ Step B: RE gain of correcting each 2026 call: [R(ball) + RE(after ball)] - [R(st
 Step C: solve the paper's dynamic program with g = RE gain (same streams, same perception model) -> C_RE.
 Step D: evaluate WP-policy (published C, g = WP) and RE-policy (C_RE, g = RE) on the actual streams with identical epsilon draws;
         report both in WP units and RE units, decision disagreement and where it sits, paired game bootstrap.
+
+Corrected 2026-11-29: the disagreement rates divide disagreements by decisions with a challenge in hand under both policies.
+Earlier runs (results/2026-11-01/run_re_vs_wp.log, results/2026-11-29/rerun_re_vs_wp_04.log) weighted an already-weighted
+share by availability a second time and understated the rates: 1.80% overall where the right figure is 2.31%, and 5.16%
+in the ninth inning or later with a margin of four or more where it is 10.87%. Values, intervals and Table 3 are unchanged.
 """
 import os, sys, time, json, numpy as np, pandas as pd
 from scipy.stats import norm
@@ -163,22 +168,25 @@ G = r.groupby("game_pk")[["wp_gw", "re_gw"]].sum(); rng = np.random.default_rng(
 for _ in range(2000):
     smp = G.sample(len(G), replace=True, random_state=int(rng.integers(1e9))); bs.append((smp.wp_gw.sum() - smp.re_gw.sum()) / len(r) * 100)
 print(f"  95% paired game bootstrap of WP lost: {np.percentile(bs, 2.5):+.3f} to {np.percentile(bs, 97.5):+.3f} pp")
-# disagreement
-a = dis[dis["alive"] > 0]
-w = a["alive"]
-print(f"\n  decision disagreement on opportunities with a challenge in hand: {np.average(a['disagree'], weights=w)*100:.2f}% of opportunities "
-      f"(WP challenges, RE passes: {np.average(a['wp_only'], weights=w)*100:.2f}%; RE challenges, WP passes: {np.average(a['re_only'], weights=w)*100:.2f}%)")
+# disagreement. "alive", "disagree", "wp_only" and "re_only" are each a share of the D draws for one pitch, and the last three
+# already require both policies to hold a challenge. The rate among decisions with a challenge in hand is therefore
+# sum(disagree) / sum(alive). (Through 2026-11-29 this block took an average of "disagree" weighted by "alive", which counts
+# availability twice and understates the rate wherever a challenge is often gone, most of all late in games.)
+a = dis[dis["alive"] > 0].copy()
+tot = a["alive"].sum()
+print(f"\n  decision disagreement on decisions with a challenge in hand: {a['disagree'].sum()/tot*100:.2f}% "
+      f"(WP challenges, RE passes: {a['wp_only'].sum()/tot*100:.2f}%; RE challenges, WP passes: {a['re_only'].sum()/tot*100:.2f}%); "
+      f"decisions with a challenge in hand under both policies: {tot:,.0f} per draw of {len(dis):,} pitches")
 a["inn_band"] = pd.cut(a["inning"], [0, 3, 6, 8, 99], labels=["1-3", "4-6", "7-8", "9+"])
 a["margin"] = pd.cut(a["absd"], [-1, 0, 1, 3, 99], labels=["tie", "1 run", "2-3", "4+"])
-t = a.groupby(["inn_band", "margin"], observed=True).apply(lambda d: pd.Series({"disagree_%": np.average(d["disagree"], weights=d["alive"]) * 100,
-                                                                          "wp_only_%": np.average(d["wp_only"], weights=d["alive"]) * 100,
-                                                                          "re_only_%": np.average(d["re_only"], weights=d["alive"]) * 100,
-                                                                          "n_opps": d["alive"].sum()}), include_groups=False)
-print("\n  disagreement by inning band x score margin (% of in-hand opportunities):\n" + t.round(2).to_string())
-# share of disagreement cases that are PA-ending or high WP stakes
+t = a.groupby(["inn_band", "margin"], observed=True)[["disagree", "wp_only", "re_only", "alive"]].sum()
+t = pd.DataFrame({"disagree_%": t["disagree"] / t["alive"] * 100, "wp_only_%": t["wp_only"] / t["alive"] * 100,
+                  "re_only_%": t["re_only"] / t["alive"] * 100, "n_in_hand": t["alive"]})
+print("\n  disagreement by inning band x score margin (% of decisions with a challenge in hand):\n" + t.round(2).to_string())
+# share of disagreement cases that are PA-ending (three balls or two strikes) or high WP stakes
 hi_g = a["g_wp"] > a["g_wp"].quantile(2/3)
-print(f"\n  among disagreements: PA-ending share {np.average(a['pa_ending'], weights=a['disagree']*w):.2f}; high-WP-stakes share {np.average(hi_g, weights=a['disagree']*w):.2f} "
-      f"(base rates {np.average(a['pa_ending'], weights=w):.2f}, {np.average(hi_g, weights=w):.2f})")
+print(f"\n  among disagreements: three-balls-or-two-strikes share {np.average(a['pa_ending'], weights=a['disagree']):.2f}; high-WP-stakes share {np.average(hi_g, weights=a['disagree']):.2f} "
+      f"(base rates among decisions in hand {np.average(a['pa_ending'], weights=a['alive']):.2f}, {np.average(hi_g, weights=a['alive']):.2f})")
 o.to_parquet(f"{D_DIR}/opps_2026_with_re.parquet", index=False)
 json.dump({"RE_table_shape": list(RE.shape)}, open(f"{D_DIR}/re288_meta.json", "w")); np.save(f"{D_DIR}/re288_2023_2025.npy", RE)
 print(f"\nRuntime {time.time()-t0:.0f}s")

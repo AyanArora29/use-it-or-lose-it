@@ -1,0 +1,25 @@
+leaf,rule,pitches,share_of_pitches,median_gain_points,threshold_one_held,threshold_two_held
+40,inning 9+; 2 strikes; batting team tied or behind,3592,0.0149,2.6017,0.0911,0.0362
+32,inning 9+; 0-1 strikes; batting team tied or behind,12813,0.0531,1.1068,0.2164,0.099
+39,inning 7-8; 2 strikes; batting team tied or behind,6746,0.028,2.2477,0.2121,0.105
+12,inning 1-6; 3 balls; 2 strikes,4369,0.0181,4.9738,0.1807,0.108
+14,inning 1-6; runner on second; 0-2 balls; 2 strikes,4688,0.0194,3.5344,0.2462,0.1511
+34,inning 1-6; second empty; runner on third; 0-1 balls; 2 strikes,864,0.0036,3.3985,0.2506,0.1557
+31,inning 8; 0-1 strikes; batting team tied or behind,11884,0.0493,0.8774,0.3524,0.1951
+24,inning 1-6; second empty; 2 balls; 2 strikes,7510,0.0311,2.408,0.3194,0.205
+28,inning 1-7; 3 balls; 0-1 strikes,7579,0.0314,1.8171,0.3606,0.2332
+37,inning 5-7; runner on first; 0-1 balls; 0-1 strikes; batting team tied or behind,8815,0.0366,1.4404,0.3851,0.2377
+42,inning 5-7; 2 balls; 0-1 strikes,6839,0.0284,1.0876,0.4007,0.2569
+26,inning 7+; 2 strikes; batting team ahead,6567,0.0272,0.4107,0.4125,0.2578
+43,inning 1-6; 0-1 outs; second empty; third empty; 0-1 balls; 2 strikes,12877,0.0534,1.755,0.404,0.2702
+30,inning 1-4; runner on first; runner on second; 0-1 balls; 0-1 strikes,5881,0.0244,1.5027,0.4602,0.3186
+41,inning 1-4; 2 balls; 0-1 strikes,8791,0.0365,1.4431,0.4629,0.3208
+35,inning 6-7; first empty; 0-1 balls; 0-1 strikes; batting team tied or behind,14001,0.0581,0.6921,0.5136,0.3415
+44,inning 1-6; 2 outs; second empty; third empty; 0-1 balls; 2 strikes,5040,0.0209,0.9594,0.5528,0.4025
+46,inning 1-5; first empty; runner on second; 0 balls; 0-1 strikes,4627,0.0192,0.8979,0.5809,0.4319
+29,inning 1-4; runner on first; second empty; 0-1 balls; 0-1 strikes,15594,0.0647,1.0081,0.5802,0.4324
+38,inning 5-7; runner on first; 0-1 balls; 0-1 strikes; batting team ahead,7568,0.0314,0.3849,0.5908,0.4329
+22,inning 1-5; first empty; 1 ball; 0-1 strikes,19030,0.0789,0.8198,0.5856,0.4356
+16,inning 8+; 0-1 strikes; batting team ahead,14507,0.0602,0.1057,0.6754,0.4822
+45,inning 1-5; first empty; second empty; 0 balls; 0-1 strikes,39940,0.1657,0.5409,0.6839,0.5393
+36,inning 6-7; first empty; 0-1 balls; 0-1 strikes; batting team ahead,10988,0.0456,0.1822,0.7243,0.5778

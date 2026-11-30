@@ -1,0 +1,41 @@
+RE sample: 2,068,722 pitches 2023-25; mean runs remaining 0.478
+RE(0-0, empty, 0 out) = 0.504 ; RE(3-2, loaded, 2 out) = 0.947
+opps 354,488; mean WP gain 1.337 pp, mean RE gain 0.1442 runs; corr(g_wp, g_re) = 0.668
+code/analysis/re_vs_wp_04.py:106: RuntimeWarning: Approximate policy iteration reached 60 iterations with continuation update 0.00901 > tolerance 1e-07
+  V_RE, C_RE = solve_fast(make_arrays(pd.concat(ops, ignore_index=True), pd.concat(his, ignore_index=True)), n_iter=60, diagnostics=diag)
+RE DP solved in 5s: {'iterations': 60, 'last_update': 0.009010995998334034, 'tolerance': 1e-07, 'converged': False}; value of two tokens at first pitch, tie: 0.2534 runs (WP DP: 2.476 pp)
+
+== 4,850 team-games, 100 paired draws ==
+  observed realized      : 2.102 WP pp | 0.2152 runs  per team-game
+  WP-objective policy    : 2.563 WP pp | 0.2357 runs | used 2.717, succ 0.429
+  RE-objective policy    : 2.484 WP pp | 0.2644 runs | used 3.025, succ 0.428
+  capture, WP units: observed/WP-policy = 0.820; RE units: observed/RE-policy = 0.814
+  WP value lost by using the RE policy : +0.079 pp per team-game (+3.1% of the WP benchmark; +17.1% of the observed gap)
+  RE value lost by using the WP policy : +0.0287 runs per team-game (+10.9% of the RE benchmark)
+  95% paired game bootstrap of WP lost: +0.064 to +0.094 pp
+
+  decision disagreement on decisions with a challenge in hand: 2.31% (WP challenges, RE passes: 0.90%; RE challenges, WP passes: 1.40%); decisions with a challenge in hand under both policies: 272,673 per draw of 354,488 pitches
+
+  disagreement by inning band x score margin (% of decisions with a challenge in hand):
+                 disagree_%  wp_only_%  re_only_%  n_in_hand
+inn_band margin                                             
+1-3      tie           1.29       1.09       0.20   58187.17
+         1 run         1.20       0.64       0.56   29315.11
+         2-3           1.42       0.34       1.08   23214.51
+         4+            2.15       0.22       1.93    7947.77
+4-6      tie           1.70       1.33       0.37   17325.07
+         1 run         1.71       0.81       0.89   25965.89
+         2-3           1.96       0.70       1.25   30735.08
+         4+            2.74       0.67       2.07   23289.72
+7-8      tie           2.74       2.02       0.72    5020.55
+         1 run         3.43       1.20       2.23    9488.45
+         2-3           3.88       1.09       2.79   15370.29
+         4+            5.46       1.07       4.39   15104.76
+9+       tie           3.98       2.76       1.22    2547.17
+         1 run         5.12       1.76       3.36    2368.75
+         2-3           6.91       1.16       5.76    3524.70
+         4+           10.87       1.00       9.87    3267.99
+
+  among disagreements: three-balls-or-two-strikes share 0.31; high-WP-stakes share 0.36 (base rates among decisions in hand 0.26, 0.34)
+
+Runtime 43s

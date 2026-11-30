@@ -8,8 +8,9 @@ The card fit through July 31 (oot_card_train_2026.csv, an output of oot_06.py) i
 and otherwise from <repo_dir>/results/2026-11-01/.
 
   1  the value gap between teams and the benchmark by inning band and stakes tercile (Sections 1, 4.2 and 7)
-  2  challenges in the ninth inning by side: observed, the benchmark with its own inventory, and the benchmark's rule at the
-     challenges teams held; challenges held entering the ninth (Section 5)
+  2  challenges in the ninth inning by side: observed, the benchmark with its own inventory, the benchmark started in the
+     ninth on the challenges the team then held, and its rule at the challenges the team held on every pitch; challenges
+     held entering the ninth (Section 5)
   3  the excess of low-stakes challenges, and the part on called third strikes and ball fours (Section 4.2)
   4  value per overturned call, observed and benchmark (Sections 1 and 4.1)
   5  the fitted model of players' decisions replayed as a policy (Appendix B)
@@ -23,7 +24,9 @@ The benchmark's challenge frequency on each pitch (prop_optimal) is the average 
 tier1_dp_2026.py, with the benchmark's own inventory. The rule at the challenges teams held (part 2) needs no draws: with k
 challenges held the benchmark challenges when its posterior exceeds the break-even p*_k of that pitch, and under Gaussian
 noise the probability of that is 1 - Phi((m*_k - x) / sigma), where m*_k is the perceived margin at which the posterior
-equals p*_k and x is the true margin.
+equals p*_k and x is the true margin. A replay that starts from a given number of challenges is computed the same way,
+exactly: the perception draws of different pitches are independent, so the number of challenges held is a Markov chain,
+and its distribution is carried from pitch to pitch (a failed challenge costs one; one comes back in an extra inning).
 """
 import json
 import os
@@ -108,17 +111,51 @@ def p_challenge(pstar):
 
 
 held = t["tokens_obs"].values
-t["prop_at_held"] = np.where(held >= 1, p_challenge(np.where(held >= 2, t["pstar_t2"].values, t["pstar_t1"].values)), 0.0)
+c1, c2 = p_challenge(t["pstar_t1"].values), p_challenge(t["pstar_t2"].values)      # chance of a challenge with one held and with two
+t["prop_at_held"] = np.where(held >= 2, c2, np.where(held >= 1, c1, 0.0))
+
+
+def carry(order, start):
+    """Expected challenges on each pitch when the rule keeps its own count of challenges. order: positions of a team's
+    pitches in time order; start: the probabilities of holding 0, 1 and 2 at the first of them."""
+    out = np.zeros(len(order)); p0, p1, p2 = start; last = 0
+    for n, i in enumerate(order):
+        if INN[i] >= 10 and INN[i] != last:
+            p1, p0 = p1 + p0, 0.0
+        last = max(last, INN[i])
+        a, b = p1 * c1[i], p2 * c2[i]
+        out[n] = a + b
+        if not TRUTH[i]:
+            p0, p1, p2 = p0 + a, p1 - a + b, p2 - b
+    return out
+
+
+INN, TRUTH = t["inning"].values, t["truth"].values.astype(bool)
+ts = t.sort_values(["game_id", "team_home", "abi", "evi"])
+own = np.zeros(len(t)); ninth = np.zeros(len(t))
+for _, idx in ts.groupby(["game_id", "team_home"], sort=False).indices.items():
+    pos = ts.index.values[idx]
+    own[pos] = carry(pos, (0.0, 0.0, 1.0))
+    n9 = pos[INN[pos] == 9]
+    if len(n9):
+        k = int(min(held[n9[0]], 2)); ninth[n9] = carry(n9, tuple(1.0 if j == k else 0.0 for j in range(3)))
+t["prop_own_exact"], t["prop_ninth_start"] = own, ninth
 first = t.sort_values(["game_id", "abi", "evi"]).groupby(["game_id", "team_home"]).head(1)
-say("\n## 2. Challenges in the ninth inning: observed, the benchmark with its own inventory, and its rule at the challenges teams held\n")
-say("| Innings | Side | Observed challenges | Benchmark, own inventory | over observed | Benchmark's rule at the challenges teams held | over observed |")
-say("|---|---|---|---|---|---|---|")
+say("\n## 2. Challenges in the ninth inning: observed, the benchmark with its own inventory, and its rule given the challenges teams held\n")
+say("| Innings | Side | Observed challenges | Benchmark, own inventory | over observed | Benchmark started in the ninth on the challenges the team then held | over observed | "
+    "Benchmark's rule at the challenges the team held on every pitch | over observed |")
+say("|---|---|---|---|---|---|---|---|---|")
 for lab, m in (("Ninth", (t["inning"] == 9).values), ("Ninth and later", (t["inning"] >= 9).values), ("All", np.ones(len(t), dtype=bool))):
     for side, s in (("batting", bat), ("fielding", ~bat)):
         ob, be, ah = t.loc[m & s, "challenged"].sum(), t.loc[m & s, "prop_optimal"].sum(), t.loc[m & s, "prop_at_held"].sum()
-        say(f"| {lab} | {side} | {ob:,.0f} | {be:,.1f} | {be / ob:.2f} | {ah:,.1f} | {ah / ob:.2f} |")
-say(f"\nCheck of the formula on each team-game's first opportunity, where every policy holds two challenges: {first['prop_optimal'].sum():.1f} challenges in the "
-    f"200-draw replay and {first['prop_at_held'].sum():.1f} by the formula.")
+        ns = f"{t.loc[m & s, 'prop_ninth_start'].sum():,.1f} | {t.loc[m & s, 'prop_ninth_start'].sum() / ob:.2f}" if lab == "Ninth" else " | "
+        say(f"| {lab} | {side} | {ob:,.0f} | {be:,.1f} | {be / ob:.2f} | {ns} | {ah:,.1f} | {ah / ob:.2f} |")
+say(f"\nThe ninth inning has {int((t['inning'] == 9).sum()):,} opportunities. A team's count of challenges at the start of the ninth is the count recorded on its first "
+    f"opportunity of that inning; from there the rule keeps its own count.")
+say(f"\nCheck of the exact replay against the 200-draw replay of tier1_dp_2026.py, own inventory from the first pitch: {t['prop_own_exact'].sum():,.1f} challenges "
+    f"against {t['prop_optimal'].sum():,.1f} over the season; in the ninth inning {t.loc[t['inning'] == 9, 'prop_own_exact'].sum():,.1f} against "
+    f"{t.loc[t['inning'] == 9, 'prop_optimal'].sum():,.1f}. On each team-game's first opportunity, where every policy holds two challenges: "
+    f"{first['prop_optimal'].sum():.1f} challenges in the 200-draw replay and {first['prop_at_held'].sum():.1f} by the formula.")
 e8 = t[t["inning"] <= 8]
 lost_obs = ((e8["challenged"] == 1) & (e8["overturned"] == 0)).sum() / tg
 lost_ben = (e8["prop_optimal"] * (1 - e8["truth"])).sum() / tg

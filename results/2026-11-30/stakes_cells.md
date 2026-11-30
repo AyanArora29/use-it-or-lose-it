@@ -42,3 +42,16 @@ The replayed model is averaged over 200 draws of its decisions (seed 7); results
 | Replayed model, K = 9 | 0.065 | 0.292 | 1.654 | 2.011 |
 | Replayed model, K = 12 | 0.065 | 0.292 | 1.661 | 2.018 |
 | Benchmark (K = 3 scales, 60 draws) | 0.040 | 0.311 | 2.216 | 2.566 |
+
+## 4. Out of time: fit through July 31, the fitted model replayed on August-September
+
+1,650 games through July 31 and 775 after; 1,550 team-games and 113,378 opportunities in the later window. Teams there: value 2.210, challenges 2.308, overturned calls 1.265 per team-game. Through July 31 teams made 2.112 challenges per team-game (6,968 in 3,300 team-games).
+
+| K | Noise, batters | Noise, fielding | Replayed model: value | challenges | overturned | Shortfall against teams |
+|---|---|---|---|---|---|---|
+| 3 | 3.061 | 1.899 | 1.927 | 2.114 | 1.157 | 0.284 |
+| 6 | 3.054 | 1.893 | 1.952 | 2.113 | 1.158 | 0.258 |
+| 9 | 3.044 | 1.886 | 1.973 | 2.109 | 1.158 | 0.238 |
+| 12 | 3.038 | 1.887 | 1.979 | 2.108 | 1.155 | 0.231 |
+
+The stakes classes, the thresholds and the scales are those of the fit through July 31; a cell that has no pitch in the fitting window is never challenged.

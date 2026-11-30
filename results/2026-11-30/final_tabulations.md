@@ -26,18 +26,20 @@ High-stakes calls in innings 1-3: 44,073 calls, 2,774 of them wrong; teams chall
 
 Of the 2,774 that were wrong, teams challenged 856 and the benchmark, in expectation over its perception draws, 1,334.8. Of the 1,918 wrong calls teams did not challenge, the benchmark challenges 848.2 in expectation, and 20 came when the team had no challenge left.
 
-## 2. Challenges in the ninth inning: observed, the benchmark with its own inventory, and its rule at the challenges teams held
+## 2. Challenges in the ninth inning: observed, the benchmark with its own inventory, and its rule given the challenges teams held
 
-| Innings | Side | Observed challenges | Benchmark, own inventory | over observed | Benchmark's rule at the challenges teams held | over observed |
-|---|---|---|---|---|---|---|
-| Ninth | batting | 655 | 642.3 | 0.98 | 1,619.9 | 2.47 |
-| Ninth | fielding | 710 | 585.5 | 0.82 | 1,241.8 | 1.75 |
-| Ninth and later | batting | 765 | 871.8 | 1.14 | 1,950.8 | 2.55 |
-| Ninth and later | fielding | 810 | 779.8 | 0.96 | 1,515.7 | 1.87 |
-| All | batting | 4,759 | 6,096.6 | 1.28 | 9,253.3 | 1.94 |
-| All | fielding | 5,786 | 7,068.3 | 1.22 | 9,516.6 | 1.64 |
+| Innings | Side | Observed challenges | Benchmark, own inventory | over observed | Benchmark started in the ninth on the challenges the team then held | over observed | Benchmark's rule at the challenges the team held on every pitch | over observed |
+|---|---|---|---|---|---|---|---|---|
+| Ninth | batting | 655 | 642.3 | 0.98 | 1,362.9 | 2.08 | 1,619.9 | 2.47 |
+| Ninth | fielding | 710 | 585.5 | 0.82 | 1,058.3 | 1.49 | 1,241.8 | 1.75 |
+| Ninth and later | batting | 765 | 871.8 | 1.14 |  |  | 1,950.8 | 2.55 |
+| Ninth and later | fielding | 810 | 779.8 | 0.96 |  |  | 1,515.7 | 1.87 |
+| All | batting | 4,759 | 6,096.6 | 1.28 |  |  | 9,253.3 | 1.94 |
+| All | fielding | 5,786 | 7,068.3 | 1.22 |  |  | 9,516.6 | 1.64 |
 
-Check of the formula on each team-game's first opportunity, where every policy holds two challenges: 153.9 challenges in the 200-draw replay and 155.3 by the formula.
+The ninth inning has 29,407 opportunities. A team's count of challenges at the start of the ninth is the count recorded on its first opportunity of that inning; from there the rule keeps its own count.
+
+Check of the exact replay against the 200-draw replay of tier1_dp_2026.py, own inventory from the first pitch: 13,168.9 challenges against 13,164.8 over the season; in the ninth inning 1,231.7 against 1,227.8. On each team-game's first opportunity, where every policy holds two challenges: 153.9 challenges in the 200-draw replay and 155.3 by the formula.
 
 Through eight innings teams made 1.849 challenges per team-game and lost 0.811; the benchmark makes 2.374 and loses 1.314. Challenges held entering the ninth inning, of the two a team starts with: teams 1.189, benchmark 0.686.
 

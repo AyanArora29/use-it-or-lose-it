@@ -12,8 +12,10 @@ Replayed as a policy with its own inventory, the fitted model challenges and win
    scales, the fitted model replayed as a policy (value, challenges, overturned calls), and the benchmark and capture ratio
    under that K's scales, computed as in Table A1 (program re-solved on one perception stream, 60 perception draws).
 3. Value by stakes third for teams, the replayed model of each K and the benchmark.
+4. The same replay out of time: classes, thresholds and scales fit on games through July 31, the fitted model replayed
+   on August-September with its own inventory.
 
-The K = 3 fit must reproduce the paper's scales, and the script stops if it does not.
+The K = 3 fit must reproduce the paper's scales, full season and through July, and the script stops if it does not.
 """
 import os
 import sys
@@ -201,6 +203,56 @@ t_ = by_third(os3, "challenged"); say(f"| Teams | {t_[0]:.3f} | {t_[1]:.3f} | {t
 for k in KS:
     m_ = by_third(results[k]["os"], "prop_model"); say(f"| Replayed model, K = {k} | {m_[0]:.3f} | {m_[1]:.3f} | {m_[2]:.3f} | {m_.sum():.3f} |")
 b_ = by_third(os3, "prop_opt"); say(f"| Benchmark (K = 3 scales, 60 draws) | {b_[0]:.3f} | {b_[1]:.3f} | {b_[2]:.3f} | {b_.sum():.3f} |")
+
+# ---------------------------------------------------------------------------------------------------------------------
+say()
+say("## 4. Out of time: fit through July 31, the fitted model replayed on August-September")
+say()
+tr_m = (o["game_date"] <= "2026-07-31").values
+o_tr, o_te = o[tr_m].copy(), o[~tr_m].copy()
+n_te = o_te.groupby(["game_pk", "team_home"]).ngroups
+n_tr = o_tr.groupby(["game_pk", "team_home"]).ngroups
+te_val = 100 * (o_te["challenged"] * o_te["truth"] * o_te["g"]).sum() / n_te
+hi_te = hi[hi["game_id"].isin(set(o_te["game_pk"]))]
+say(f"{o_tr['game_pk'].nunique():,} games through July 31 and {o_te['game_pk'].nunique():,} after; {n_te:,} team-games and {len(o_te):,} opportunities in the later window. "
+    f"Teams there: value {te_val:.3f}, challenges {o_te['challenged'].sum() / n_te:.3f}, overturned calls {(o_te['challenged'] * o_te['truth']).sum() / n_te:.3f} per team-game. "
+    f"Through July 31 teams made {o_tr['challenged'].sum() / n_tr:.3f} challenges per team-game ({int(o_tr['challenged'].sum()):,} in {n_tr:,} team-games).")
+say()
+say("| K | Noise, batters | Noise, fielding | Replayed model: value | challenges | overturned | Shortfall against teams |")
+say("|---|---|---|---|---|---|---|")
+for k in KS:
+    lev = np.zeros(len(o), dtype=int)
+    for s in ("bat", "fld"):
+        m = (o["side"] == s).values
+        cuts = o.loc[m & tr_m, "g"].quantile([i / k for i in range(1, k)]).values           # classes cut on the fitting window
+        lev[m] = np.searchsorted(cuts, o.loc[m, "g"].values, side="right")
+    cell = (o["inn_band"].astype(str) + "|" + o["tok"].astype(str) + "|s" + pd.Series(lev, index=o.index).astype(str) + "|" + o["cnt"].astype(str)).values
+    a_tr, a_te = o_tr.assign(cell=cell[tr_m]), o_te.assign(cell=cell[~tr_m])
+    cells = {s: sorted(a_tr.loc[(a_tr["side"] == s) & (a_tr["tokens"] >= 1), "cell"].unique()) for s in ("bat", "fld")}
+    fits = {s: fit_side(a_tr, s, cells[s]) for s in ("bat", "fld")}
+    if k == 3:
+        assert abs(fits["bat"]["sigma"] - 3.061) < 0.002 and abs(fits["fld"]["sigma"] - 1.899) < 0.002, (fits["bat"]["sigma"], fits["fld"]["sigma"])
+    pm_ = {}
+    for s in ("bat", "fld"):
+        grid, p_m = posterior_pm(a_tr.loc[a_tr["side"] == s, "x_margin"].values, fits[s]["sigma"]); pm_[s] = (grid, p_m, fits[s]["sigma"])
+    op = pd.DataFrame({"game_id": a_te["game_pk"].values, "team_home": a_te["team_home"].values, "h": a_te["h"].values,
+                       "score_diff_home": a_te["sd_home"].values, "g": a_te["g"].values, "p": 0.0, "outs": a_te["outs"].values,
+                       "x": a_te["x_margin"].values, "truth": a_te["truth"].values, "role": a_te["side"].values,
+                       "inning": a_te["inning"].values, "abi": a_te["atBatIndex"].values, "evi": a_te["eventIndex"].values, "cell": a_te["cell"].values})
+    os_ = F.make_arrays(op.sort_values(["game_id", "abi", "evi"]).reset_index(drop=True), hi_te)["op_sorted"]
+    tau = np.full((len(os_), 2), np.nan); role = os_["role"].values
+    for s in ("bat", "fld"):
+        look = dict(zip(cells[s], fits[s]["tau"])); m = role == s
+        parts = os_.loc[m, "cell"].str.split("|", expand=True)
+        for t in (1, 2):
+            tau[m, t - 1] = (parts[0] + "|" + str(t) + "|" + parts[2] + "|" + parts[3]).map(look).astype(float).values
+    # the fitted model's own policy does not read the continuation values, so an array of zeros stands in for them
+    r, _ = F.simulate_fast(os_, np.zeros((F.HMAX + 2, F.ND, 3, 3)), pm_, "observed_model", D=REPLAY_DRAWS, seed=REPLAY_SEED, tau_opp=tau,
+                           sig_obs=np.array([fits["bat"]["sigma"], fits["fld"]["sigma"]]))
+    val = 100 * r["gain"].sum() / n_te
+    say(f"| {k} | {fits['bat']['sigma']:.3f} | {fits['fld']['sigma']:.3f} | {val:.3f} | {r['used'].sum() / n_te:.3f} | {r['succ'].sum() / n_te:.3f} | {te_val - val:.3f} |")
+say()
+say("The stakes classes, the thresholds and the scales are those of the fit through July 31; a cell that has no pitch in the fitting window is never challenged.")
 
 if OUT:
     with open(OUT, "w") as fh:

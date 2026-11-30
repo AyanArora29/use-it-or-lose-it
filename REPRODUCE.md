@@ -22,6 +22,7 @@ The headline file is identical from night to night and across machines once the 
 | Exhibit | Script | Published values |
 |---|---|---|
 | Table 1, roles; Table B1, verdict agreement by distance and edge; Table G1, observed challenges by card cell | `python code/analysis/paper_exhibits_2026.py <data>` | `results/2026-11-01/paper_exhibits_2026.md` |
+| Sections 1, 6.2 and 9 and Appendix G, challenges by stakes against the benchmark (all calls, each side, called third strikes, called ball fours) | the same script; its last table | `results/2026-11-29/paper_exhibits_2026.md` (the three tables above, unchanged, and this one) |
 | Figure 1, posterior and prior of the margin | `python code/analysis/paper_fig1_posterior.py <data> out.png` | reads `perception_pm_2026.npz`, `opps_2026.parquet` |
 | Figure 3, value of policies and of sharper perception | `python code/analysis/paper_fig3_value_ladder.py <data>/tier1_results_2026.json results/2026-11-01/appendix_d_rows.csv out.png` | values of Table 2 and Table D1 |
 
@@ -38,6 +39,7 @@ The headline file is identical from night to night and across machines once the 
 | Section 4, noise scale by state | `slope_hetero_07.py` | `slope_heterogeneity.json` |
 | Section 6.2, capture by month | `by_month_09.py` | `capture_by_month.csv` |
 | Section 6.5, card size and confidence noise | `card_curve_08.py` | `card_curve.json` |
+| Section 6.5 and Appendix G, the card with coarse or noisy confidence (confidence levels, rounded thresholds, noise on the probability and log-odds scales) | `card_confidence_11.py` | `results/2026-11-29/card_confidence.json`, `results/2026-11-29/run_card_confidence.log` |
 | Appendix C, calibration tables | `calibration_2026.py` | `calibration_2026.md`, `calibration_2026.csv` |
 | Appendix C, count-delta calibration | `wp_delta_06.py` | `wp_delta_calibration.csv` |
 | Appendix F, solver diagnostics | `solver_diag_05.py` | `solver_diag_fullseason.json` |

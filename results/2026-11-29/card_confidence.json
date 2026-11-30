@@ -1,0 +1,75 @@
+{
+ "observed": 2.1022437557180873,
+ "benchmark": 2.571989491764898,
+ "draws": 60,
+ "seed": 7,
+ "subset": "all",
+ "policies": {
+  "24 cells, exact confidence": {
+   "value_pp": 2.380949096222911,
+   "challenges": 2.492587628865979,
+   "success": 0.46957094781365505,
+   "recovery": 0.5933110598305688
+  },
+  "additive noise SD 0.05": {
+   "value_pp": 2.324067158601705,
+   "challenges": 2.5458591065292095,
+   "success": 0.4524117730429442,
+   "recovery": 0.4722201520132856
+  },
+  "additive noise SD 0.10": {
+   "value_pp": 2.077574555651449,
+   "challenges": 2.6410412371134018,
+   "success": 0.39999323395047515,
+   "recovery": -0.05251607023460003
+  },
+  "additive noise SD 0.20": {
+   "value_pp": 1.297577363466885,
+   "challenges": 2.6514158075601375,
+   "success": 0.26845023471866164,
+   "recovery": -1.7129828554122657
+  },
+  "thresholds rounded to 10/25/50/75": {
+   "value_pp": 2.3242602038200375,
+   "challenges": 2.5783642611683852,
+   "success": 0.44776250693052416,
+   "recovery": 0.4726311088427336
+  },
+  "confidence in three bins": {
+   "value_pp": 2.1148170232240897,
+   "challenges": 2.6302714776632303,
+   "success": 0.43217025146033033,
+   "recovery": 0.02676611311432844
+  },
+  "log-odds noise SD 0.25": {
+   "value_pp": 2.341978339834492,
+   "challenges": 2.513316151202749,
+   "success": 0.46230729789779523,
+   "recovery": 0.5103496758350886
+  },
+  "log-odds noise SD 0.50": {
+   "value_pp": 2.2336513354446383,
+   "challenges": 2.569106529209622,
+   "success": 0.4434758764596514,
+   "recovery": 0.27974193194902386
+  },
+  "log-odds noise SD 1.00": {
+   "value_pp": 1.8877045318994,
+   "challenges": 2.705463917525773,
+   "success": 0.3848213491851795,
+   "recovery": -0.4567135097897053
+  },
+  "confidence in five bins": {
+   "value_pp": 2.2930170835865424,
+   "challenges": 2.5383298969072166,
+   "success": 0.45176225946112797,
+   "recovery": 0.4061204035057901
+  },
+  "plain card: five bins against quarter thresholds": {
+   "value_pp": 2.2930170835865424,
+   "challenges": 2.5383298969072166,
+   "success": 0.45176225946112797,
+   "recovery": 0.4061204035057901
+  }
+ }
+}

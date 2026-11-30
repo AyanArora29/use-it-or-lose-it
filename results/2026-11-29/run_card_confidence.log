@@ -1,0 +1,18 @@
+[    1s] 354,488 opportunities; card thresholds, two held: 24 values from 0.032 to 0.657
+[   28s]   1,000 of 4,850 team-games
+[   55s]   2,000 of 4,850 team-games
+[   83s]   3,000 of 4,850 team-games
+[  111s]   4,000 of 4,850 team-games
+[  134s] observed 2.102 pp (2.17 challenges per team-game); benchmark 2.572 pp (2.72, success 43%), D=60
+[  134s] 24 cells, exact confidence                        : 2.381 pp; recovers   59.3% of the gap; 2.49 challenges per team-game, success 47%
+[  134s] additive noise SD 0.05                            : 2.324 pp; recovers   47.2% of the gap; 2.55 challenges per team-game, success 45%
+[  134s] additive noise SD 0.10                            : 2.078 pp; recovers   -5.3% of the gap; 2.64 challenges per team-game, success 40%
+[  134s] additive noise SD 0.20                            : 1.298 pp; recovers -171.3% of the gap; 2.65 challenges per team-game, success 27%
+[  134s] thresholds rounded to 10/25/50/75                 : 2.324 pp; recovers   47.3% of the gap; 2.58 challenges per team-game, success 45%
+[  134s] confidence in three bins                          : 2.115 pp; recovers    2.7% of the gap; 2.63 challenges per team-game, success 43%
+[  134s] log-odds noise SD 0.25                            : 2.342 pp; recovers   51.0% of the gap; 2.51 challenges per team-game, success 46%
+[  134s] log-odds noise SD 0.50                            : 2.234 pp; recovers   28.0% of the gap; 2.57 challenges per team-game, success 44%
+[  134s] log-odds noise SD 1.00                            : 1.888 pp; recovers  -45.7% of the gap; 2.71 challenges per team-game, success 38%
+[  134s] confidence in five bins                           : 2.293 pp; recovers   40.6% of the gap; 2.54 challenges per team-game, success 45%
+[  134s] plain card: five bins against quarter thresholds  : 2.293 pp; recovers   40.6% of the gap; 2.54 challenges per team-game, success 45%
+[  134s] done

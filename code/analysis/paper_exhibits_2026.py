@@ -8,8 +8,10 @@ opps_2026.parquet, tier1_opps_with_breakeven.parquet and tier1_card_2026.csv.
   Table 1   opportunities, challenges and overturns by role
   Table B1  agreement between the reconstructed verdict and the ABS ruling on challenged pitches
   Table G1  observed challenges by card cell against the card's break-even
+  Stakes    challenges by stakes tercile, observed against the benchmark (Section 6.2, Appendix G)
 
-No random numbers: the output is a pure function of the three input files.
+The output is a pure function of the three input files. The only random numbers are a seeded game bootstrap (seed 11)
+for the intervals of the last table.
 """
 import os
 import sys
@@ -96,6 +98,30 @@ for ib in ("1-3", "4-6", "7-8", "9+"):
             say(f"| {ib}, {cnt} | {lev} | {int(r['challenges']):,} | {100 * r['overturn']:.0f} | {100 * r['pstar_t2']:.0f} | {100 * r['pstar_t1']:.0f} | {100 * r['two_held']:.0f} |")
 n_ok = int((g["overturn"] >= g["pstar_t2"]).sum())
 say(f"\nCells where the realized overturn rate is at or above the two-held break-even: {n_ok} of {len(g)}.")
+
+# ---- Challenges by stakes: observed against the benchmark ---------------------------------------
+# prop_optimal is the benchmark's challenge frequency on each opportunity (tier1_dp_2026.py: averaged over its perception
+# draws, with its own inventory). Its sum is the benchmark's number of challenges. Stakes terciles are the card's, as above.
+tg2 = t.groupby(["game_id", "team_home"]).ngroups
+bat = (t["orig"] == "S").values
+third_strike = bat & (t["strikes"] == 2).values       # a called strike with two strikes
+ball_four = ~bat & (t["balls"] == 3).values           # a called ball with three balls
+cuts = [(f"{lab} stakes", (t["lev"] == lev).values) for lev, lab in (("low", "Low"), ("mid", "Mid"), ("high", "High"))]
+for lev, lab in (("low", "Low"), ("high", "High")):
+    cuts += [(f"{lab} stakes, batting side", (t["lev"] == lev).values & bat), (f"{lab} stakes, fielding side", (t["lev"] == lev).values & ~bat)]
+cuts += [(f"Called third strikes, {lev} stakes (batters)", third_strike & (t["lev"] == lev).values) for lev in ("low", "mid", "high")]
+cuts += [(f"Called ball fours, {lev} stakes (fielding side)", ball_four & (t["lev"] == lev).values) for lev in ("low", "mid", "high")]
+cuts += [("Batting side", bat), ("Fielding side", ~bat), ("All", np.ones(len(t), dtype=bool))]
+games, inv = np.unique(t["game_id"].values, return_inverse=True)
+pick = np.random.default_rng(11).integers(0, len(games), size=(2000, len(games)))
+say(f"\n## Challenges by stakes, observed and benchmark ({len(t):,} opportunities, {tg2:,} team-games; intervals from 2,000 resamples of whole games)\n")
+say("| Calls | Observed challenges | Benchmark challenges | Observed per team-game | Benchmark per team-game | Observed over benchmark (95% interval) |")
+say("|---|---|---|---|---|---|")
+for lab, m in cuts:
+    ob = np.bincount(inv, weights=t["challenged"].values * m, minlength=len(games))
+    be = np.bincount(inv, weights=t["prop_optimal"].values * m, minlength=len(games))
+    rb = ob[pick].sum(axis=1) / be[pick].sum(axis=1)
+    say(f"| {lab} | {ob.sum():,.0f} | {be.sum():,.1f} | {ob.sum() / tg2:.3f} | {be.sum() / tg2:.3f} | {ob.sum() / be.sum():.2f} ({np.percentile(rb, 2.5):.2f}-{np.percentile(rb, 97.5):.2f}) |")
 
 if OUT:
     with open(OUT, "w", encoding="utf8") as fh:

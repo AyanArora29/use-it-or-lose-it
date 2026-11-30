@@ -1,0 +1,67 @@
+pandas 3.0.5, numpy 2.5.3, scikit-learn 1.9.1
+fit on 241,110 called pitches through July 31; 113,378 in August-September
+
+weighted by gain: 24 leaves, depth 7
+   splits on:      inning, outs, first base, second base, third base, balls, strikes, which side leads
+   never splits on: size of the run margin, which side bats
+   cuts on the size of the run margin, at this many runs or more: none
+
+unweighted: 24 leaves, depth 7
+   splits on:      inning, size of the run margin, outs, first base, second base, balls, strikes, which side leads, which side bats
+   never splits on: third base
+   cuts on the size of the run margin, at this many runs or more: 4, 6
+
+top three levels of the weighted tree (the two values at a node are the mean break-even with one and with two challenges held):
+|--- strikes <= 1.50
+|   |--- inn10 <= 7.50
+|   |   |--- balls <= 1.50
+|   |   |   |--- truncated branch of depth 5
+|   |   |--- balls >  1.50
+|   |   |   |--- truncated branch of depth 3
+|   |--- inn10 >  7.50
+|   |   |--- bat_lead <= 0.50
+|   |   |   |--- truncated branch of depth 2
+|   |   |--- bat_lead >  0.50
+|   |   |   |--- value: [0.42, 0.27]
+|--- strikes >  1.50
+|   |--- inn10 <= 6.50
+|   |   |--- balls <= 2.50
+|   |   |   |--- truncated branch of depth 5
+|   |   |--- balls >  2.50
+|   |   |   |--- value: [0.15, 0.09]
+|   |--- inn10 >  6.50
+|   |   |--- bat_lead <= 0.50
+|   |   |   |--- truncated branch of depth 2
+|   |   |--- bat_lead >  0.50
+|   |   |   |--- value: [0.25, 0.15]
+
+check against scoreboard_card_oot.csv (same leaves, pitch counts and thresholds): PASS
+                                                              state  pitches_through_july  share_through_july  share_august_september  median_gain_points  threshold_two_held  threshold_one_held  two_held_percent  one_held_percent
+leaf                                                                                                                                                                                                                                 
+40                                  9+, two strikes, tied or behind                  3592              0.0149                  0.0144              2.6017              0.0362              0.0911                 4                 9
+32                                  9+, 0-1 strikes, tied or behind                 12813              0.0531                  0.0513              1.1068              0.0990              0.2164                10                22
+39                                 7-8, two strikes, tied or behind                  6746              0.0280                  0.0274              2.2477              0.1050              0.2121                10                21
+12                                    1-6, three balls, two strikes                  4369              0.0181                  0.0191              4.9738              0.1080              0.1807                11                18
+14                    1-6, 0-2 balls, two strikes, runner on second                  4688              0.0194                  0.0201              3.5344              0.1511              0.2462                15                25
+34       1-6, 0-1 balls, two strikes, runner on third, second empty                   864              0.0036                  0.0034              3.3985              0.1557              0.2506                16                25
+31                                   8, 0-1 strikes, tied or behind                 11884              0.0493                  0.0471              0.8774              0.1951              0.3524                20                35
+24                        1-6, two balls, two strikes, second empty                  7510              0.0311                  0.0317              2.4080              0.2050              0.3194                20                32
+28                                    1-7, three balls, 0-1 strikes                  7579              0.0314                  0.0318              1.8171              0.2332              0.3606                23                36
+37     5-7, 0-1 balls, 0-1 strikes, runner on first, tied or behind                  8815              0.0366                  0.0384              1.4404              0.2377              0.3851                24                39
+42                                      5-7, two balls, 0-1 strikes                  6839              0.0284                  0.0279              1.0876              0.2569              0.4007                26                40
+26                                           7+, two strikes, ahead                  6567              0.0272                  0.0288              0.4107              0.2578              0.4125                26                41
+43    1-6, 0-1 balls, two strikes, second and third empty, 0-1 outs                 12877              0.0534                  0.0552              1.7550              0.2702              0.4040                27                40
+30         1-4, 0-1 balls, 0-1 strikes, runners on first and second                  5881              0.0244                  0.0244              1.5027              0.3186              0.4602                32                46
+41                                      1-4, two balls, 0-1 strikes                  8791              0.0365                  0.0373              1.4431              0.3208              0.4629                32                46
+35         6-7, 0-1 balls, 0-1 strikes, first empty, tied or behind                 14001              0.0581                  0.0581              0.6921              0.3415              0.5136                34                51
+44    1-6, 0-1 balls, two strikes, second and third empty, two outs                  5040              0.0209                  0.0213              0.9594              0.4025              0.5528                40                55
+46        1-5, no balls, 0-1 strikes, runner on second, first empty                  4627              0.0192                  0.0185              0.8979              0.4319              0.5809                43                58
+29       1-4, 0-1 balls, 0-1 strikes, runner on first, second empty                 15594              0.0647                  0.0667              1.0081              0.4324              0.5802                43                58
+38              5-7, 0-1 balls, 0-1 strikes, runner on first, ahead                  7568              0.0314                  0.0311              0.3849              0.4329              0.5908                43                59
+22                          1-5, one ball, 0-1 strikes, first empty                 19030              0.0789                  0.0764              0.8198              0.4356              0.5856                44                59
+16                                           8+, 0-1 strikes, ahead                 14507              0.0602                  0.0612              0.1057              0.4822              0.6754                48                68
+45               1-5, no balls, 0-1 strikes, first and second empty                 39940              0.1657                  0.1645              0.5409              0.5393              0.6839                54                68
+36                  6-7, 0-1 balls, 0-1 strikes, first empty, ahead                 10988              0.0456                  0.0439              0.1822              0.5778              0.7243                58                72
+
+longest description: 61 characters; thresholds with two held run from 4% to 58%
+wrote scoreboard_card_table.csv and scoreboard_card_table.md

@@ -30,7 +30,7 @@ g = lambda k: 100 * r[k]["gain"]
 bars = [
     ("Challenge when more likely than not", g("naive50"), BLUE),
     ("Teams, observed", g("observed_realized"), DARK),
-    ("Card, 48 thresholds", g("card"), BLUE),
+    ("Card, 48 thresholds, model's stakes", g("card"), BLUE),
     ("Benchmark, rule (1)", g("optimal"), BLUE),
     ("Batters see as well as fielders", float(d["counterfactual: batters perceive at catcher-level σ"]), ORANGE),
     ("One-inch noise, both sides", float(d["counterfactual: σ = 1.0 in both sides"]), ORANGE),

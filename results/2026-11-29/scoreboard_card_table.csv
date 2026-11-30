@@ -1,0 +1,25 @@
+leaf,state,pitches_through_july,share_through_july,share_august_september,median_gain_points,threshold_two_held,threshold_one_held,two_held_percent,one_held_percent
+40,"9+, two strikes, tied or behind",3592,0.014898,0.014359,2.60168,0.036186,0.091128,4,9
+32,"9+, 0-1 strikes, tied or behind",12813,0.053142,0.05128,1.106751,0.098999,0.216415,10,22
+39,"7-8, two strikes, tied or behind",6746,0.027979,0.027395,2.247653,0.104962,0.212116,10,21
+12,"1-6, three balls, two strikes",4369,0.01812,0.019087,4.973763,0.108011,0.18067,11,18
+14,"1-6, 0-2 balls, two strikes, runner on second",4688,0.019443,0.020127,3.534374,0.15106,0.246202,15,25
+34,"1-6, 0-1 balls, two strikes, runner on third, second empty",864,0.003583,0.003352,3.398512,0.155666,0.250566,16,25
+31,"8, 0-1 strikes, tied or behind",11884,0.049289,0.047064,0.877442,0.195108,0.352351,20,35
+24,"1-6, two balls, two strikes, second empty",7510,0.031148,0.031717,2.408016,0.20497,0.319355,20,32
+28,"1-7, three balls, 0-1 strikes",7579,0.031434,0.031814,1.817077,0.233157,0.360584,23,36
+37,"5-7, 0-1 balls, 0-1 strikes, runner on first, tied or behind",8815,0.03656,0.038447,1.440418,0.237705,0.385136,24,39
+42,"5-7, two balls, 0-1 strikes",6839,0.028365,0.027854,1.087598,0.256895,0.400711,26,40
+26,"7+, two strikes, ahead",6567,0.027237,0.028797,0.410744,0.257813,0.412455,26,41
+43,"1-6, 0-1 balls, two strikes, second and third empty, 0-1 outs",12877,0.053407,0.055231,1.754978,0.270173,0.404033,27,40
+30,"1-4, 0-1 balls, 0-1 strikes, runners on first and second",5881,0.024391,0.024423,1.50274,0.318595,0.460237,32,46
+41,"1-4, two balls, 0-1 strikes",8791,0.036461,0.037274,1.443124,0.320826,0.462856,32,46
+35,"6-7, 0-1 balls, 0-1 strikes, first empty, tied or behind",14001,0.058069,0.058098,0.692064,0.341523,0.513597,34,51
+44,"1-6, 0-1 balls, two strikes, second and third empty, two outs",5040,0.020903,0.021336,0.959355,0.402527,0.55282,40,55
+46,"1-5, no balls, 0-1 strikes, runner on second, first empty",4627,0.01919,0.01854,0.89792,0.431864,0.580859,43,58
+29,"1-4, 0-1 balls, 0-1 strikes, runner on first, second empty",15594,0.064676,0.066688,1.008117,0.432386,0.580218,43,58
+38,"5-7, 0-1 balls, 0-1 strikes, runner on first, ahead",7568,0.031388,0.0311,0.384948,0.432861,0.590847,43,59
+22,"1-5, one ball, 0-1 strikes, first empty",19030,0.078927,0.076443,0.819772,0.435588,0.585633,44,59
+16,"8+, 0-1 strikes, ahead",14507,0.060168,0.061167,0.105746,0.482157,0.675376,48,68
+45,"1-5, no balls, 0-1 strikes, first and second empty",39940,0.165651,0.164547,0.540936,0.539293,0.683927,54,68
+36,"6-7, 0-1 balls, 0-1 strikes, first empty, ahead",10988,0.045573,0.043862,0.182199,0.577762,0.724292,58,72

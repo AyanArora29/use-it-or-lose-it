@@ -1,0 +1,141 @@
+{
+ "full": {
+  "label": "Full season, in sample",
+  "draws": 100,
+  "team_games": 4850,
+  "games": 2425,
+  "observed": {
+   "g": 2.1022437557180873,
+   "g_v1": 2.361376569569971,
+   "g_re": 0.2151575963043614
+  },
+  "policies": {
+   "win policy, primary cube": {
+    "primary": 2.5627837009194474,
+    "direct": 2.778478518635432,
+    "runs": 0.23572811027715615,
+    "challenges": 2.7166886597938142,
+    "success": 0.4288726269245306
+   },
+   "run-expectancy policy": {
+    "primary": 2.4839118452742825,
+    "direct": 2.747546227182443,
+    "runs": 0.26443825486822536,
+    "challenges": 3.024663917525773,
+    "success": 0.4277561381958088
+   },
+   "win policy, direct cube": {
+    "primary": 2.374446699417627,
+    "direct": 3.0098994878137395,
+    "runs": 0.22337710829640536,
+    "challenges": 2.7757670103092784,
+    "success": 0.42585127394898564
+   }
+  },
+  "differences": {
+   "win policy, primary cube minus run-expectancy policy, primary valuation": {
+    "points": 0.07887185564516463,
+    "ci": [
+     0.06332484215583498,
+     0.09424244040227996
+    ],
+    "share_of_the_gap_between_the_first_policy_and_observed_percent": 17.125953235322463
+   },
+   "win policy, primary cube minus run-expectancy policy, direct valuation": {
+    "points": 0.030932291452988852,
+    "ci": [
+     0.013324519277490857,
+     0.04821796782146572
+    ],
+    "share_of_the_gap_between_the_first_policy_and_observed_percent": 7.416002615738019
+   },
+   "win policy, direct cube minus run-expectancy policy, primary valuation": {
+    "points": -0.10946514585665583,
+    "ci": [
+     -0.13171900927504432,
+     -0.08752371545510731
+    ],
+    "share_of_the_gap_between_the_first_policy_and_observed_percent": -23.768871082137036
+   },
+   "win policy, direct cube minus run-expectancy policy, direct valuation": {
+    "points": 0.2623532606312954,
+    "ci": [
+     0.2359572436040343,
+     0.2888390740778605
+    ],
+    "share_of_the_gap_between_the_first_policy_and_observed_percent": 62.89907328870357
+   }
+  },
+  "where_the_extra_run_expectancy_challenges_are": {
+   "net_extra_per_team_game": 0.3079752577320676,
+   "by_margin": {
+    "tie": {
+     "win_policy": 0.9189030927836879,
+     "run_policy": 0.7760701030929139,
+     "share_of_net_extra": -0.46378072947352095
+    },
+    "1 run": {
+     "win_policy": 0.6855855670103813,
+     "run_policy": 0.7323030927836006,
+     "share_of_net_extra": 0.15169246424939314
+    },
+    "2-3 runs": {
+     "win_policy": 0.6892268041237684,
+     "run_policy": 0.8522474226805509,
+     "share_of_net_extra": 0.5293302447646858
+    },
+    "4+ runs": {
+     "win_policy": 0.422973195876254,
+     "run_policy": 0.6640432989690941,
+     "share_of_net_extra": 0.7827580204594432
+    }
+   },
+   "ninth_or_later_margin_4_plus_share_of_net_extra": 0.1587220823736705
+  }
+ },
+ "oot": {
+  "label": "Out of time: fit through July 31, scored on August-September",
+  "draws": 100,
+  "team_games": 1550,
+  "games": 775,
+  "observed": {
+   "g": 2.210221643751949,
+   "g_v1": 2.492716205303154,
+   "g_re": 0.23335617528952035
+  },
+  "policies": {
+   "win policy, primary cube": {
+    "primary": 2.5934138518548524,
+    "direct": 2.7911420887101057,
+    "runs": 0.23781749836031227,
+    "challenges": 2.7326580645161296,
+    "success": 0.42759265467629287
+   },
+   "run-expectancy policy": {
+    "primary": 2.506663841651382,
+    "direct": 2.7528553381344434,
+    "runs": 0.2658338062599934,
+    "challenges": 3.031741935483871,
+    "success": 0.4263300136193394
+   }
+  },
+  "differences": {
+   "win policy, primary cube minus run-expectancy policy, primary valuation": {
+    "points": 0.08675001020347024,
+    "ci": [
+     0.060726714406606014,
+     0.11343057538323542
+    ],
+    "share_of_the_gap_between_the_first_policy_and_observed_percent": 22.63877197110807
+   },
+   "win policy, primary cube minus run-expectancy policy, direct valuation": {
+    "points": 0.03828675057566193,
+    "ci": [
+     0.009566115599578168,
+     0.06915423915519303
+    ],
+    "share_of_the_gap_between_the_first_policy_and_observed_percent": 12.829567642915144
+   }
+  }
+ }
+}

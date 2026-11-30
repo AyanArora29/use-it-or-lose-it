@@ -1,0 +1,29 @@
+[    2s] 354,488 opportunities, 2,425 games; corr(g, g_v1) = 0.881
+code/analysis/re_vs_wp_pricing_14.py:46: RuntimeWarning: Approximate policy iteration reached 60 iterations with continuation update 0.000224 > tolerance 1e-07
+  diag = {}; V, C = solve_fast(make_arrays(pd.concat(ops, ignore_index=True), pd.concat(his, ignore_index=True)), n_iter=60, diagnostics=diag)
+[    8s] win-probability program re-solved with the direct count-level gains: {'iterations': 60, 'last_update': 0.00022396949051478078, 'tolerance': 1e-07, 'converged': False}
+[   49s] == Full season, in sample: 2,425 games, 4,850 team-games, 100 draws ==
+[   49s]    observed challenges                            primary 2.102 | direct 2.361 | runs 0.2152
+[   49s]    win policy, primary cube                       primary 2.563 | direct 2.778 | runs 0.2357 | 2.72 challenges, success 43%
+[   49s]    run-expectancy policy                          primary 2.484 | direct 2.748 | runs 0.2644 | 3.02 challenges, success 43%
+[   49s]    win policy, direct cube                        primary 2.374 | direct 3.010 | runs 0.2234 | 2.78 challenges, success 43%
+[   50s]    win policy, primary cube minus run-expectancy policy, primary valuation: +0.079 points [+0.063, +0.094]; 17.1% of the gap between win policy, primary cube and observed at that valuation
+[   50s]    win policy, primary cube minus run-expectancy policy, direct valuation: +0.031 points [+0.013, +0.048]; 7.4% of the gap between win policy, primary cube and observed at that valuation
+[   50s]    win policy, direct cube minus run-expectancy policy, primary valuation: -0.109 points [-0.132, -0.088]; -23.8% of the gap between win policy, primary cube and observed at that valuation
+[   50s]    win policy, direct cube minus run-expectancy policy, direct valuation: +0.262 points [+0.236, +0.289]; 62.9% of the gap between win policy, primary cube and observed at that valuation
+[   50s]    challenges per team-game: win policy 2.717, run-expectancy policy 3.025, net extra 0.308
+[   50s]    margin tie      : win policy 0.919, run-expectancy policy 0.776 per team-game;  -46.4% of the net extra challenges
+[   50s]    margin 1 run    : win policy 0.686, run-expectancy policy 0.732 per team-game;   15.2% of the net extra challenges
+[   50s]    margin 2-3 runs : win policy 0.689, run-expectancy policy 0.852 per team-game;   52.9% of the net extra challenges
+[   50s]    margin 4+ runs  : win policy 0.423, run-expectancy policy 0.664 per team-game;   78.3% of the net extra challenges
+[   50s]    ninth inning or later with a margin of four or more: 15.9% of the net extra challenges
+code/analysis/re_vs_wp_pricing_14.py:46: RuntimeWarning: Approximate policy iteration reached 60 iterations with continuation update 0.00122 > tolerance 1e-07
+  diag = {}; V, C = solve_fast(make_arrays(pd.concat(ops, ignore_index=True), pd.concat(his, ignore_index=True)), n_iter=60, diagnostics=diag)
+[   53s] run-expectancy program solved on 1,650 training games: {'iterations': 60, 'last_update': 0.0012155240244948306, 'tolerance': 1e-07, 'converged': False}
+[   62s] == Out of time: fit through July 31, scored on August-September: 775 games, 1,550 team-games, 100 draws ==
+[   62s]    observed challenges                            primary 2.210 | direct 2.493 | runs 0.2334
+[   62s]    win policy, primary cube                       primary 2.593 | direct 2.791 | runs 0.2378 | 2.73 challenges, success 43%
+[   62s]    run-expectancy policy                          primary 2.507 | direct 2.753 | runs 0.2658 | 3.03 challenges, success 43%
+[   62s]    win policy, primary cube minus run-expectancy policy, primary valuation: +0.087 points [+0.061, +0.113]; 22.6% of the gap between win policy, primary cube and observed at that valuation
+[   62s]    win policy, primary cube minus run-expectancy policy, direct valuation: +0.038 points [+0.010, +0.069]; 12.8% of the gap between win policy, primary cube and observed at that valuation
+[   62s] done

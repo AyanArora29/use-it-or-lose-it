@@ -13,7 +13,7 @@ The paper was shortened before submission and its exhibits renumbered. Scripts a
 | Table 1, full-season column: observed, benchmark, more-likely-than-not, oracle, capture, challenges per team-game and success rates; Section 4.1, overturned calls per team-game and the success rate of the more-likely-than-not rule | `code/analysis/tier1_dp_2026.py --draws 200 --reps 2` (run by `build_all.py`) | `tier1_results_2026.json`, `tier1_policies_2026.csv`; frozen in `results/2026-09-28/` |
 | Capture interval; intervals for the thresholds of Table 2 | `code/analysis/bootstrap_2026.py --B 200 --draws 30` | `tier1_bootstrap_2026.md`; frozen in `results/2026-09-28/` |
 | Table 2, the card | `tier1_dp_2026.py` | `tier1_card_2026.csv`; frozen in `results/2026-09-28/` |
-| Sections 1 and 4.2, the gap by inning band and by side (the first three innings' share; the batting and fielding sides' shares; challenges and success rates by inning band) | `code/analysis/decompose_2026.py` (run by `build_all.py`) | `tier1_decomposition_2026.md`, `tier1_decomposition_2026.csv`; frozen in `results/2026-09-28/` |
+| Section 4.2, the gap by inning band and by side (the first three innings' share; the batting and fielding sides' shares; challenges and success rates by inning band) | `code/analysis/decompose_2026.py` (run by `build_all.py`) | `tier1_decomposition_2026.md`, `tier1_decomposition_2026.csv`; frozen in `results/2026-09-28/` |
 | Figure 2, value of holding a challenge and challenges per team-game | `FIG_HEIGHT=2.1 python code/analysis/paper_fig2_value_use.py <data>` | reads `tier1_mtv_2026.csv`, `tier1_decomposition_2026.csv` |
 | Section 2, verdict agreement and the match with the public leaderboards | `code/analysis/build_opps_2026.py` | `verification_2026.md` |
 
@@ -26,6 +26,7 @@ The headline file is identical from night to night and across machines once the 
 | Section 2, challenges and overturn rates by role | `python code/analysis/paper_exhibits_2026.py <data>` | `results/2026-11-01/paper_exhibits_2026.md`, first table |
 | Sections 1, 4.2 and 7, challenges by stakes against the benchmark (all calls, each side, called third strikes, called ball fours) | the same script; its last table | `results/2026-11-29/paper_exhibits_2026.md` |
 | Figure 3, challenges by stakes | `python code/analysis/paper_fig_stakes.py results/2026-11-29/paper_exhibits_2026.md out.png` | reads the table above; nothing is recomputed |
+| Sections 1, 4.2 and 7, the share of the gap on high-stakes calls in the first three innings over the full season, and the wrong calls among them that went unchallenged; Sections 1 and 4.1, value per overturned call; Section 3.1 and Appendix A, negative estimated gains, the observed value with signed gains and the check of win-probability changes against Statcast; Section 4.3, the thresholds of Table 2 that differ between the full-season fit and the fit through July 31; Section 5, challenges in the ninth inning; Appendix B, the fitted model of players' decisions replayed as a policy | `python code/analysis/final_tabulations_15.py <data> <repo>` (sums over the published tables; nothing is simulated) | `results/2026-11-30/final_tabulations.md` |
 | Figure 1, posterior and prior of the margin | `python code/analysis/paper_fig1_posterior.py <data> out.png` | reads `perception_pm_2026.npz`, `opps_2026.parquet` |
 | Figure 4, value of policies and of sharper perception | `python code/analysis/paper_fig3_value_ladder.py <data>/tier1_results_2026.json results/2026-11-01/appendix_d_rows.csv out.png` | values of Table 1 and Table A1; the card bar is the card of Table 2 |
 
@@ -34,6 +35,7 @@ The headline file is identical from night to night and across machines once the 
 | Exhibit | Script | Published values |
 |---|---|---|
 | Table 1, out-of-time column (values, capture, challenges and success rates); Section 4.2, the first three innings' share on the test window | `oot_06.py` | `run_oot.log`, `oot_card_train_2026.csv`, `RESULTS.md` |
+| Sections 1 and 4.2, the share of the gap on high-stakes calls in the first three innings on the test window | `oot_gap_cells_16.py <data> <repo>` (the fit, the scoring and the seeds of `oot_06.py`; stops if the first three innings' share is not that script's 71%) | `results/2026-11-30/oot_gap_cells.md` |
 | Section 4.5 and Appendix A, run expectancy against win probability; Section 5, the comparison on the post-All-Star window | `re_vs_wp_04.py`, `re_vs_wp_05_checks.py` | `run_re_vs_wp.log`, `run_re_checks.log`, `RESULTS.md`; the disagreement rates of Appendix A are in `results/2026-11-29/run_re_vs_wp_04_corrected.log` (the rates in the earlier logs divided by the wrong count; see the note in `RESULTS.md`) |
 | Section 4.5 and Appendix A, the same comparison priced with the second win-probability model, the comparison out of time, and challenges by run margin | `re_vs_wp_pricing_14.py <data> <repo>` (needs the outputs of `re_vs_wp_04.py` and of `oot_06.py` in `<data>`) | `results/2026-11-29/re_vs_wp_pricing.json`, `run_re_vs_wp_pricing.log` |
 | Section 4.6, umpire priors | `ump_signal_01.py <data>/opps_2026.parquet` (one argument: the opportunity table itself, not the folder); `ump_policy_02.py <data>`, `ump_policy_03_edge.py <data> 100`, `ump_policy_04_oracle.py <data>` (the folder, then optionally the shrinkage weight in pitches, default 300, and the number of draws, default 100; these three take no `<repo>`) | `ump_signal_01.log`, `run_k300.log`, `run_edge_k100.log`, `run_ump04.log` |
@@ -88,7 +90,7 @@ Scripts, logs and result files written before the paper was shortened use these 
 | Figure 3 (value of policies and of sharper perception) | Figure 4; Figure 3 is now challenges by stakes |
 | Sections 3, 4, 5 | Sections 3.1, 3.2, 3.3 |
 | Sections 6.1, 6.2, 6.3, 6.4, 6.5, 6.6 | Sections 4.1, 4.2, 4.5, 4.6, 4.3, 4.4 |
-| Section 6.7 (postseason) | one sentence in Section 4.2 |
+| Section 6.7 (postseason) | not in the paper |
 | Sections 7, 8, 9 | Sections 5, 6, 7 |
 | Appendix A (win-probability inputs), D (robustness), E (run expectancy) | Appendix A |
 | Appendix C (calibration) | Appendix B |

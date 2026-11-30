@@ -65,10 +65,11 @@ ax.yaxis.grid(False)
 # the two gaps, drawn above the bars
 ytop = len(bars) - 0.05
 # gaps are differences of the two-decimal values printed on the bars, so the labels agree with the bars and the text
+# the second gap runs to the oracle: it is a ceiling under perfect information, not a gain that sharper eyes would deliver
 gap_alloc = round(bench, 2) - round(obs, 2)
 gap_eyes = round(orc, 2) - round(bench, 2)
 gaps = []
-for x0, x1, lab, col in ((obs, bench, f"allocation gap, {gap_alloc:.2f}", BLUE), (bench, orc, f"better eyes, {gap_eyes:.2f}", ORANGE)):
+for x0, x1, lab, col in ((obs, bench, f"allocation gap, {gap_alloc:.2f}", BLUE), (bench, orc, f"perfect-information ceiling, {gap_eyes:.2f}", ORANGE)):
     ax.annotate("", xy=(x1, ytop), xytext=(x0, ytop), arrowprops=dict(arrowstyle="<->", color=col, lw=1.3, shrinkA=0, shrinkB=0))
     xt = x0 - 0.08 if x1 - x0 < 1 else 0.5 * (x0 + x1)
     gaps.append(ax.text(xt, ytop + 0.12 if x1 - x0 >= 1 else ytop, lab, ha="right" if x1 - x0 < 1 else "center", va="bottom" if x1 - x0 >= 1 else "center", fontsize=9, color=col))

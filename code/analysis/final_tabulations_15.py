@@ -3,22 +3,27 @@
 Usage:  python code/analysis/final_tabulations_15.py <data_dir> <repo_dir> [out.md]
 
 <data_dir> holds outputs of the nightly build (the rolling data release, or data/derived after build_all.py):
-tier1_opps_with_breakeven.parquet, opps_2026.parquet, tier1_results_2026.json and tier1_card_2026.csv.
+tier1_opps_with_breakeven.parquet, opps_2026.parquet, tier1_results_2026.json, tier1_card_2026.csv and perception_pm_2026.npz.
 The card fit through July 31 (oot_card_train_2026.csv, an output of oot_06.py) is read from <data_dir> if it is there
 and otherwise from <repo_dir>/results/2026-11-01/.
 
   1  the value gap between teams and the benchmark by inning band and stakes tercile (Sections 1, 4.2 and 7)
-  2  challenges in the ninth inning, observed and benchmark, by side (Section 5)
+  2  challenges in the ninth inning by side: observed, the benchmark with its own inventory, and the benchmark's rule at the
+     challenges teams held; challenges held entering the ninth (Section 5)
   3  the excess of low-stakes challenges, and the part on called third strikes and ball fours (Section 4.2)
   4  value per overturned call, observed and benchmark (Sections 1 and 4.1)
   5  the fitted model of players' decisions replayed as a policy (Appendix B)
   6  negative estimated gains and the observed value with signed gains (Section 3.1, Appendix A)
   7  the change in win probability from the original call against Statcast's (Section 3.1)
   8  the card of Table 2, full-season fit against the fit through July 31 (Section 4.3)
+  9  the gap by inning band and stakes at the second win-probability model's prices, decisions held fixed (not in the paper)
 
 Nothing is simulated: every figure is a sum over the published tables, so the output is a pure function of the inputs.
 The benchmark's challenge frequency on each pitch (prop_optimal) is the average over the 200 perception draws of
-tier1_dp_2026.py, with the benchmark's own inventory.
+tier1_dp_2026.py, with the benchmark's own inventory. The rule at the challenges teams held (part 2) needs no draws: with k
+challenges held the benchmark challenges when its posterior exceeds the break-even p*_k of that pitch, and under Gaussian
+noise the probability of that is 1 - Phi((m*_k - x) / sigma), where m*_k is the perceived margin at which the posterior
+equals p*_k and x is the true margin.
 """
 import json
 import os
@@ -26,6 +31,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "engine"))
@@ -78,16 +84,47 @@ say(f"\nHigh-stakes calls in innings 1-3: {len(e):,} calls, {int(e['truth'].sum(
     f"and the benchmark {e['prop_optimal'].sum():,.1f}; {int(((e['truth'] == 1) & (e['challenged'] == 0)).sum()):,} wrong calls went unchallenged. "
     f"Observed value {e['v_obs'].sum() / tg:.3f} and benchmark value {e['v_ben'].sum() / tg:.3f} points per team-game; "
     f"the difference is {100 * (e['v_ben'].sum() - e['v_obs'].sum()) / tg / gap:.1f}% of the gap.")
+w = e[e["truth"] == 1]
+wu = w[w["challenged"] == 0]
+say(f"\nOf the {len(w):,} that were wrong, teams challenged {int(w['challenged'].sum()):,} and the benchmark, in expectation over its perception draws, "
+    f"{w['prop_optimal'].sum():,.1f}. Of the {len(wu):,} wrong calls teams did not challenge, the benchmark challenges {wu['prop_optimal'].sum():,.1f} in expectation, "
+    f"and {int((wu['tokens_obs'] == 0).sum()):,} came when the team had no challenge left.")
 
 # ---- 2. the ninth inning -------------------------------------------------------------------------
 bat = (t["orig"] == "S").values
-say("\n## 2. Challenges in the ninth inning, observed and benchmark\n")
-say("| Innings | Side | Observed challenges | Benchmark challenges | Benchmark over observed |")
-say("|---|---|---|---|---|")
-for lab, m in (("Ninth", (t["inning"] == 9).values), ("Ninth and later", (t["inning"] >= 9).values)):
+pmz = np.load(os.path.join(D, "perception_pm_2026.npz"))
+
+
+def p_challenge(pstar):
+    """Probability that the benchmark's rule challenges each pitch when the break-even is pstar (see the docstring)."""
+    out = np.zeros(len(t))
+    for side, m in (("bat", bat), ("fld", ~bat)):
+        grid, post, sig = pmz[f"grid_{side}"], pmz[f"p_{side}"], float(pmz[f"sigma_{side}"])
+        assert np.all(np.diff(post) >= 0)
+        ps = pstar[m]
+        pr = 1 - norm.cdf((np.interp(ps, post, grid) - t.loc[m, "x"].values) / sig)
+        out[m] = np.where(ps > post[-1], 0.0, np.where(ps <= post[0], 1.0, pr))
+    return out
+
+
+held = t["tokens_obs"].values
+t["prop_at_held"] = np.where(held >= 1, p_challenge(np.where(held >= 2, t["pstar_t2"].values, t["pstar_t1"].values)), 0.0)
+first = t.sort_values(["game_id", "abi", "evi"]).groupby(["game_id", "team_home"]).head(1)
+say("\n## 2. Challenges in the ninth inning: observed, the benchmark with its own inventory, and its rule at the challenges teams held\n")
+say("| Innings | Side | Observed challenges | Benchmark, own inventory | over observed | Benchmark's rule at the challenges teams held | over observed |")
+say("|---|---|---|---|---|---|---|")
+for lab, m in (("Ninth", (t["inning"] == 9).values), ("Ninth and later", (t["inning"] >= 9).values), ("All", np.ones(len(t), dtype=bool))):
     for side, s in (("batting", bat), ("fielding", ~bat)):
-        ob, be = t.loc[m & s, "challenged"].sum(), t.loc[m & s, "prop_optimal"].sum()
-        say(f"| {lab} | {side} | {ob:,.0f} | {be:,.1f} | {be / ob:.2f} |")
+        ob, be, ah = t.loc[m & s, "challenged"].sum(), t.loc[m & s, "prop_optimal"].sum(), t.loc[m & s, "prop_at_held"].sum()
+        say(f"| {lab} | {side} | {ob:,.0f} | {be:,.1f} | {be / ob:.2f} | {ah:,.1f} | {ah / ob:.2f} |")
+say(f"\nCheck of the formula on each team-game's first opportunity, where every policy holds two challenges: {first['prop_optimal'].sum():.1f} challenges in the "
+    f"200-draw replay and {first['prop_at_held'].sum():.1f} by the formula.")
+e8 = t[t["inning"] <= 8]
+lost_obs = ((e8["challenged"] == 1) & (e8["overturned"] == 0)).sum() / tg
+lost_ben = (e8["prop_optimal"] * (1 - e8["truth"])).sum() / tg
+say(f"\nThrough eight innings teams made {e8['challenged'].sum() / tg:.3f} challenges per team-game and lost {lost_obs:.3f}; the benchmark makes "
+    f"{e8['prop_optimal'].sum() / tg:.3f} and loses {lost_ben:.3f}. Challenges held entering the ninth inning, of the two a team starts with: "
+    f"teams {2 - lost_obs:.3f}, benchmark {2 - lost_ben:.3f}.")
 
 # ---- 3. the excess of low-stakes challenges ------------------------------------------------------
 low = (t["lev"] == "low").values
@@ -147,6 +184,28 @@ for k, held in (("pstar_t2", 2), ("pstar_t1", 1)):
     biggest = max(biggest, int(np.abs(f_ - j_).max()))
 say(f"\n{n_diff} of the {2 * len(m)} thresholds differ after rounding, by at most {biggest} points. Table 2 prints the full-season fit; "
     "the tests on August-September use the fit through July 31.")
+
+# ---- 9. the gap at the second win-probability model's prices, decisions held fixed --------------
+k = ["game_id", "abi", "evi"]
+t2 = t.merge(o[["game_pk", "atBatIndex", "eventIndex", "g_v1"]].rename(columns={"game_pk": "game_id", "atBatIndex": "abi", "eventIndex": "evi"}),
+             on=k, how="left", validate="one_to_one")
+assert t2["g_v1"].notna().all()
+c1, c2 = t2["g_v1"].quantile([1 / 3, 2 / 3])
+t2["lev2"] = np.where(t2["g_v1"] < c1, "low", np.where(t2["g_v1"] < c2, "mid", "high"))
+t2["w_obs"] = 100 * t2["challenged"] * t2["truth"] * t2["g_v1"]
+t2["w_ben"] = 100 * t2["prop_optimal"] * t2["truth"] * t2["g_v1"]
+gap2 = (t2["w_ben"].sum() - t2["w_obs"].sum()) / tg
+say("\n## 9. The gap at the second win-probability model's prices, with every decision held fixed\n")
+say(f"The challenges teams made and the challenges of the benchmark solved at primary prices, both valued with the second model's gain. "
+    f"Observed {t2['w_obs'].sum() / tg:.3f} and benchmark {t2['w_ben'].sum() / tg:.3f} points per team-game, gap {gap2:.3f}. "
+    f"Stakes thirds of the second model's gain are cut at {100 * c1:.2f} and {100 * c2:.2f} points.\n")
+say("| Innings | Low stakes | Mid stakes | High stakes | All |")
+say("|---|---|---|---|---|")
+cell2 = t2.groupby(["inn_band", "lev2"])[["w_obs", "w_ben"]].sum() / tg
+for ib in BANDS:
+    d = [cell2.loc[(ib, lev), "w_ben"] - cell2.loc[(ib, lev), "w_obs"] for lev in LEVS]
+    say(f"| {ib} | " + " | ".join(f"{100 * x / gap2:.1f}" for x in d) + f" | {100 * sum(d) / gap2:.1f} |")
+say("\nEntries are percent of the gap. The benchmark is not re-solved at the second model's prices here; Table A1 has that row.")
 
 if OUT:
     with open(OUT, "w", encoding="utf8") as fh:

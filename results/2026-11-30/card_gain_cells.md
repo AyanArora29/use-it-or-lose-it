@@ -42,3 +42,17 @@ Game-clustered 95% intervals: all pitches +0.003 to +0.246; innings 1-3, high st
 | 7-8 | 0.512 | 0.500 | 0.536 |
 | 9+ | 0.351 | 0.416 | 0.357 |
 | All | 2.308 | 2.683 | 2.733 |
+
+## 5. The same decisions valued at the second win-probability model's prices
+
+Every decision is held fixed: the challenges teams made, and the challenge frequencies of the card, of the tree fit without the weights and of the benchmark in the replay above, all of them fit or solved at primary prices. Only the value of an overturned call changes, to the second model's gain. The groups are the pitches of part 1.
+
+| Group | Observed | Card | Card minus observed | Tree without weights minus observed | Benchmark minus observed |
+|---|---|---|---|---|---|
+| Innings 1-3, high stakes | 0.685 | 0.868 | +0.183 | +0.147 | +0.288 |
+| All other pitches | 1.808 | 1.733 | -0.075 | -0.062 | +0.006 |
+| All eligible pitches | 2.493 | 2.601 | +0.108 | +0.084 | +0.294 |
+
+Game-clustered 95% intervals for the card minus observed (3,000 resamples of whole games): all pitches -0.027 to +0.241; innings 1-3, high stakes +0.112 to +0.253; all other pitches -0.193 to +0.039. For the tree without weights, all pitches: -0.052 to +0.219.
+As a share of the benchmark's gap at these prices (0.294): the card 37% (-17% to 58%), the tree without weights 29%. At primary prices (gap 0.382) the same resampling gives the card 43% (16% to 58%) and the tree without weights 32%.
+With the stakes thirds cut on the second model's gain instead (at 0.58 and 1.55 points on the fitting window), high-stakes calls in innings 1-3 are 16,628 pitches and the card gains +0.199 on them at the second model's prices.

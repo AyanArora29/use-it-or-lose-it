@@ -11,6 +11,9 @@ gain. The card's total must equal the one in results/2026-11-29/card_stakes_oot.
 Also scored, on the same draws: the benchmark, the card with its thresholds rounded to whole percents, as Table C1
 prints them, and the 24-leaf tree fit without the weights (the paper's 32%).
 
+Part 5 holds every decision fixed and values an overturned call at the second win-probability model's gain (g_v1, the
+model of Table A1's second pricing row) in place of the primary model's.
+
 <data_dir> needs opps_2026.parquet and the outputs of oot_06.py (oot_summary_2026.json, oot_C_train_2026.npy).
 """
 import json
@@ -172,6 +175,42 @@ for ib in ("1-3", "4-6", "7-8", "9+"):
     m = (ev["band"] == ib).values
     say(f"| {ib} | {ev.loc[m, 'challenged'].sum() / n_tg:.3f} | {prop[1][m].sum() / n_tg:.3f} | {prop[0][m].sum() / n_tg:.3f} |")
 say(f"| All | {ev['challenged'].sum() / n_tg:.3f} | {prop[1].sum() / n_tg:.3f} | {prop[0].sum() / n_tg:.3f} |")
+
+say()
+say("## 5. The same decisions valued at the second win-probability model's prices")
+say()
+say("Every decision is held fixed: the challenges teams made, and the challenge frequencies of the card, of the tree fit without the weights and of the benchmark "
+    "in the replay above, all of them fit or solved at primary prices. Only the value of an overturned call changes, to the second model's gain. "
+    "The groups are the pitches of part 1.")
+say()
+w2 = 100 * ev["g_v1"].values * ev["truth"].values / n_tg
+ev["s_obs"] = w2 * ev["challenged"].values; ev["s_ben"] = w2 * prop[0]; ev["s_card"] = w2 * prop[1]; ev["s_unw"] = w2 * prop[3]
+say("| Group | Observed | Card | Card minus observed | Tree without weights minus observed | Benchmark minus observed |")
+say("|---|---|---|---|---|---|")
+for lab, m in (("Innings 1-3, high stakes", early), ("All other pitches", ~early), ("All eligible pitches", np.ones(len(ev), dtype=bool))):
+    a, c, u, b = ev.loc[m, "s_obs"].sum(), ev.loc[m, "s_card"].sum(), ev.loc[m, "s_unw"].sum(), ev.loc[m, "s_ben"].sum()
+    say(f"| {lab} | {a:.3f} | {c:.3f} | {c - a:+.3f} | {u - a:+.3f} | {b - a:+.3f} |")
+G2 = ev.assign(e=early).groupby("game_pk").apply(lambda d: pd.Series({
+    "all": d["s_card"].sum() - d["s_obs"].sum(), "early": (d["s_card"] - d["s_obs"])[d["e"]].sum(),
+    "all_u": d["s_unw"].sum() - d["s_obs"].sum(), "gap": d["s_ben"].sum() - d["s_obs"].sum()}))
+rng = np.random.default_rng(27); G2v = G2.values
+b2 = np.concatenate([G2v[rng.integers(0, len(G2), size=(250, len(G2)))].sum(1) for _ in range(12)])
+pc = lambda v: (np.percentile(v, 2.5), np.percentile(v, 97.5))   # noqa: E731
+(la, ha), (le_, he), (lr, hr), (lu, hu), (lq, hq) = pc(b2[:, 0]), pc(b2[:, 1]), pc(b2[:, 0] - b2[:, 1]), pc(b2[:, 2]), pc(b2[:, 0] / b2[:, 3])
+gap2 = ev["s_ben"].sum() - ev["s_obs"].sum(); gain2 = ev["s_card"].sum() - ev["s_obs"].sum(); gain2u = ev["s_unw"].sum() - ev["s_obs"].sum()
+say()
+say(f"Game-clustered 95% intervals for the card minus observed (3,000 resamples of whole games): all pitches {la:+.3f} to {ha:+.3f}; innings 1-3, high stakes {le_:+.3f} to {he:+.3f}; "
+    f"all other pitches {lr:+.3f} to {hr:+.3f}. For the tree without weights, all pitches: {lu:+.3f} to {hu:+.3f}.")
+G1 = ev.groupby("game_pk").apply(lambda d: pd.Series({"all": d["v_card"].sum() - d["v_obs"].sum(), "gap": d["v_ben"].sum() - d["v_obs"].sum()}))
+rng = np.random.default_rng(27); G1v = G1.values
+b1 = np.concatenate([G1v[rng.integers(0, len(G1), size=(250, len(G1)))].sum(1) for _ in range(12)])
+lp, hp = pc(b1[:, 0] / b1[:, 1]); gap1 = ev["v_ben"].sum() - ev["v_obs"].sum()
+say(f"As a share of the benchmark's gap at these prices ({gap2:.3f}): the card {100 * gain2 / gap2:.0f}% ({100 * lq:.0f}% to {100 * hq:.0f}%), the tree without weights {100 * gain2u / gap2:.0f}%. "
+    f"At primary prices (gap {gap1:.3f}) the same resampling gives the card {100 * gain / gap1:.0f}% ({100 * lp:.0f}% to {100 * hp:.0f}%) and the tree without weights {100 * gu / gap1:.0f}%.")
+s1, s2 = fit["g_v1"].quantile([1 / 3, 2 / 3])
+early2 = ((ev["band"] == "1-3") & (ev["g_v1"] >= s2)).values
+say(f"With the stakes thirds cut on the second model's gain instead (at {100 * s1:.2f} and {100 * s2:.2f} points on the fitting window), high-stakes calls in innings 1-3 are {int(early2.sum()):,} pitches "
+    f"and the card gains {ev.loc[early2, 's_card'].sum() - ev.loc[early2, 's_obs'].sum():+.3f} on them at the second model's prices.")
 
 if OUT:
     with open(OUT, "w", encoding="utf8") as fh:

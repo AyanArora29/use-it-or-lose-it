@@ -13,8 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with: { python-version: "3.11" }
       - run: pip install -r requirements.txt
 
@@ -97,5 +97,5 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           if ls figures/*.png >/dev/null 2>&1; then tar czf figures.tgz figures && gh release upload data figures.tgz --clobber && echo "uploaded figures.tgz"; fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with: { name: figures, path: figures/, if-no-files-found: ignore }
